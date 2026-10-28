@@ -17,7 +17,7 @@ class PlayerRowView<T : IPlayerBase> private constructor(val root: View, private
     companion object {
         fun roster(parent: ViewGroup): PlayerRowView<Player> {
             val binding = ItemPlayerBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-            val info = PlayerInfoView(ViewPlayerInfoHorizontalBinding.bind(binding.root))
+            val info = PlayerInfoView(binding.info.photo, binding.info.name, binding.info.details)
             val ratings = PlayerRatingsView(
                 binding.overallCardView,
                 binding.threePtCardView,

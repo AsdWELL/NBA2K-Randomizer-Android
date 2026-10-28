@@ -1,47 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginHorizontal="10dp"
+    android:layout_marginVertical="2dp"
     android:clickable="true"
-    android:foreground="?attr/selectableItemBackgroundBorderless"
-    android:paddingTop="10dp">
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:cardPreventCornerOverlap="false">
 
-    <include layout="@layout/view_player_info_horizontal" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="10dp">
 
-    <com.google.android.material.divider.MaterialDivider
-        android:id="@+id/divider"
-        style="@style/Divider"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        <include
+            android:id="@+id/info"
+            layout="@layout/view_roster_player_info"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
 
-    <com.example.nbarandomizer.ui.components.RatingView
-        android:id="@+id/overallCardView"
-        style="@style/ratingCard"
-        android:tooltipText="Overall"
-        android:layout_marginHorizontal="7dp"
-        app:layout_constraintBottom_toBottomOf="@+id/photo"
-        app:layout_constraintEnd_toStartOf="@+id/threePtCardView"
-        app:layout_constraintTop_toTopOf="@+id/photo" />
+        <com.example.nbarandomizer.ui.components.RatingView
+            android:id="@+id/overallCardView"
+            style="@style/ratingCard"
+            android:tooltipText="Overall" />
 
+        <com.example.nbarandomizer.ui.components.RatingView
+            android:id="@+id/threePtCardView"
+            style="@style/ratingCard"
+            android:layout_marginStart="6dp"
+            android:tooltipText="3pt" />
 
-    <com.example.nbarandomizer.ui.components.RatingView
-        android:id="@+id/threePtCardView"
-        style="@style/ratingCard"
-        android:tooltipText="3pt"
-        android:layout_marginHorizontal="7dp"
-        app:layout_constraintBottom_toBottomOf="@+id/photo"
-        app:layout_constraintEnd_toStartOf="@+id/dunkCardView"
-        app:layout_constraintTop_toTopOf="@+id/photo" />
-
-    <com.example.nbarandomizer.ui.components.RatingView
-        android:id="@+id/dunkCardView"
-        style="@style/ratingCard"
-        android:tooltipText="Driving dunk"
-        android:layout_marginHorizontal="7dp"
-        app:layout_constraintBottom_toBottomOf="@+id/photo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/photo" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <com.example.nbarandomizer.ui.components.RatingView
+            android:id="@+id/dunkCardView"
+            style="@style/ratingCard"
+            android:layout_marginStart="6dp"
+            android:tooltipText="Driving dunk" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

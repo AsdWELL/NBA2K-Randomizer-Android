@@ -84,15 +84,15 @@ class PlayersService(private val context: Context) : Closeable {
 
     private fun getOvrColor(ovr: Int): Int {
         return when(ovr) {
-            0 -> getColor(R.color.black)
-            in 0..83 -> getColor(R.color.ovr8083)
+            0 -> getColor(R.color.ovr0)
+            in 1..83 -> getColor(R.color.ovr8083)
             in 84..86 -> getColor(R.color.ovr8486)
             in 87..89 -> getColor(R.color.ovr8789)
             in 90..91 -> getColor(R.color.ovr9091)
             in 92..94 -> getColor(R.color.ovr9294)
             in 95..96 -> getColor(R.color.ovr9596)
             in 97..98 -> getColor(R.color.ovr9798)
-            else -> getColor(R.color.ovr099)
+            else -> getColor(R.color.ovr99)
         }
     }
 

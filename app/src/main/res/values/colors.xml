@@ -9,8 +9,11 @@
     <color name="white">#FFFFFFFF</color>
     <color name="gray">#AFAFAF</color>
 
-    <color name="ovr099">#200a1c</color>
-    <color name="ovr9798">#654b4b</color>
+    <color name="ovr0">#200a1c</color>
+    <color name="ovr99">#35214F</color>
+    <color name="ovr99_shimmer">#80D2B3FF</color>
+    <color name="ovr9798">#5B4787</color>
+    <color name="ovr9798_shimmer">#60C5AEF5</color>
     <color name="ovr9596">#c553a3</color>
     <color name="ovr9294">#0095b4</color>
     <color name="ovr9091">#9a1eed</color>
