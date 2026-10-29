@@ -62,7 +62,7 @@
             style="@android:style/Widget.Material.ScrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            tools:listitem="@layout/item_search_player"/>
+            tools:listitem="@layout/item_player"/>
 
         <ProgressBar
             android:id="@+id/progressBar"

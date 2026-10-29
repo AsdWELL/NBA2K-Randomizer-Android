@@ -14,6 +14,7 @@ class TeamAppearance(val gradientColors: IntArray, val logoUri: Uri)
 
 class TeamAppearanceProvider private constructor(private val appearances: Map<String, TeamAppearance>) {
     fun find(team: String): TeamAppearance? = appearances[team.trim().uppercase(Locale.ROOT)]
+        ?: TeamNameResolver.resolve(team)?.let(appearances::get)
 
     companion object {
         private const val TAG = "TeamAppearanceProvider"

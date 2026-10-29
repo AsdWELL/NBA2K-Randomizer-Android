@@ -8,6 +8,27 @@
     android:foreground="?attr/selectableItemBackgroundBorderless"
     android:paddingTop="10dp">
 
+    <FrameLayout
+        android:id="@+id/team_background"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToOutline="true"
+        android:importantForAccessibility="noHideDescendants"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/team_logo"
+            android:layout_width="140dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:alpha="0.14"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+    </FrameLayout>
+
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/photo_container"
         android:layout_width="wrap_content"
@@ -27,7 +48,7 @@
 
     <ImageView
         android:id="@+id/refreshBtn"
-        app:tint="?attr/colorPrimary"
+        app:tint="@color/roster_player_name"
         android:layout_width="25dp"
         android:layout_height="25dp"
         android:tooltipText="Заменить игрока"
