@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="roster_player_name">#F3EDF7</color>
+    <color name="roster_player_details">#C6C6C6</color>
+    <color name="roster_team_fallback_start">#26222E</color>
+    <color name="roster_team_fallback_end">#201C27</color>
+</resources>

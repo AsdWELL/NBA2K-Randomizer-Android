@@ -10,6 +10,7 @@ import com.example.nbarandomizer.databinding.ViewPlayerInfoHorizontalBinding
 import com.example.nbarandomizer.models.IPlayerBase
 import com.example.nbarandomizer.models.Player
 import com.example.nbarandomizer.models.SearchPlayerResult
+import com.example.nbarandomizer.ui.providers.TeamAppearanceProvider
 
 class PlayerRowView<T : IPlayerBase> private constructor(val root: View, private val bindPlayer: (T) -> Unit) {
     fun bind(player: T) = bindPlayer(player)
@@ -17,6 +18,7 @@ class PlayerRowView<T : IPlayerBase> private constructor(val root: View, private
     companion object {
         fun roster(parent: ViewGroup): PlayerRowView<Player> {
             val binding = ItemPlayerBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            val background = RosterTeamBackgroundView(binding, TeamAppearanceProvider.get(parent.context))
             val info = PlayerInfoView(binding.info.photo, binding.info.name, binding.info.details)
             val ratings = PlayerRatingsView(
                 binding.overallCardView,
@@ -25,6 +27,7 @@ class PlayerRowView<T : IPlayerBase> private constructor(val root: View, private
             )
             return PlayerRowView(binding.root) { player: Player ->
                 binding.root.transitionName = "roster_player_${player.id}"
+                background.bind(player.team)
                 info.bind(player)
                 ratings.bind(player)
             }
