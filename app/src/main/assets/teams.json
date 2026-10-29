@@ -1,0 +1,302 @@
+{
+  "ATL": {
+    "primaryColor": "#E03A3E",
+    "secondaryColor": "#FFFFFF",
+    "gradientColors": [
+      "#7A262D",
+      "#2A1F29",
+      "#524F59"
+    ],
+    "logoPath": "team_logos/atl.webp"
+  },
+  "BKN": {
+    "primaryColor": "#000000",
+    "secondaryColor": "#FFFFFF",
+    "gradientColors": [
+      "#0A080E",
+      "#1F1C26",
+      "#524F59"
+    ],
+    "logoPath": "team_logos/bkn.webp"
+  },
+  "BOS": {
+    "primaryColor": "#008348",
+    "secondaryColor": "#97362F",
+    "gradientColors": [
+      "#0A4A32",
+      "#1A181F",
+      "#562426"
+    ],
+    "logoPath": "team_logos/bos.webp"
+  },
+  "CHA": {
+    "primaryColor": "#01758B",
+    "secondaryColor": "#1D1160",
+    "gradientColors": [
+      "#0A4354",
+      "#141625",
+      "#18113E"
+    ],
+    "logoPath": "team_logos/cha.webp"
+  },
+  "CHI": {
+    "primaryColor": "#CD1F43",
+    "secondaryColor": "#FFFFFF",
+    "gradientColors": [
+      "#701830",
+      "#291E29",
+      "#524F59"
+    ],
+    "logoPath": "team_logos/chi.webp"
+  },
+  "CLE": {
+    "primaryColor": "#860038",
+    "secondaryColor": "#BC945C",
+    "gradientColors": [
+      "#4D082A",
+      "#221721",
+      "#604C39"
+    ],
+    "logoPath": "team_logos/cle.webp"
+  },
+  "DAL": {
+    "primaryColor": "#0064B1",
+    "secondaryColor": "#FFFFFF",
+    "gradientColors": [
+      "#0A3A66",
+      "#1F212F",
+      "#524F59"
+    ],
+    "logoPath": "team_logos/dal.webp"
+  },
+  "DEN": {
+    "primaryColor": "#0D2240",
+    "secondaryColor": "#FFC627",
+    "gradientColors": [
+      "#101A2E",
+      "#1F1B1E",
+      "#614D20"
+    ],
+    "logoPath": "team_logos/den.webp"
+  },
+  "DET": {
+    "primaryColor": "#C8102E",
+    "secondaryColor": "#1D428A",
+    "gradientColors": [
+      "#6E1025",
+      "#1D1322",
+      "#182A53"
+    ],
+    "logoPath": "team_logos/det.webp"
+  },
+  "GSW": {
+    "primaryColor": "#1D428A",
+    "secondaryColor": "#FDB927",
+    "gradientColors": [
+      "#182A53",
+      "#201C22",
+      "#694E20"
+    ],
+    "logoPath": "team_logos/gsw.webp"
+  },
+  "HOU": {
+    "primaryColor": "#CE0E2D",
+    "secondaryColor": "#FEDF20",
+    "gradientColors": [
+      "#711024",
+      "#291B1D",
+      "#584E1E"
+    ],
+    "logoPath": "team_logos/hou.webp"
+  },
+  "IND": {
+    "primaryColor": "#0C2340",
+    "secondaryColor": "#FFD520",
+    "gradientColors": [
+      "#101A2E",
+      "#1F1C1E",
+      "#61511E"
+    ],
+    "logoPath": "team_logos/ind.webp"
+  },
+  "LAC": {
+    "primaryColor": "#12173F",
+    "secondaryColor": "#FFFFFF",
+    "gradientColors": [
+      "#13142E",
+      "#201D29",
+      "#524F59"
+    ],
+    "logoPath": "team_logos/lac.webp"
+  },
+  "LAL": {
+    "primaryColor": "#FAB624",
+    "secondaryColor": "#5C337F",
+    "gradientColors": [
+      "#694D20",
+      "#231B21",
+      "#38224E"
+    ],
+    "logoPath": "team_logos/lal.webp"
+  },
+  "MEM": {
+    "primaryColor": "#12173F",
+    "secondaryColor": "#707271",
+    "gradientColors": [
+      "#13142E",
+      "#181622",
+      "#424246"
+    ],
+    "logoPath": "team_logos/mem.webp"
+  },
+  "MIA": {
+    "primaryColor": "#961A31",
+    "secondaryColor": "#EBB663",
+    "gradientColors": [
+      "#551626",
+      "#251A21",
+      "#624D36"
+    ],
+    "logoPath": "team_logos/mia.webp"
+  },
+  "MIL": {
+    "primaryColor": "#00471A",
+    "secondaryColor": "#ECE0C6",
+    "gradientColors": [
+      "#0A2C1B",
+      "#1E1E24",
+      "#534E4E"
+    ],
+    "logoPath": "team_logos/mil.webp"
+  },
+  "MIN": {
+    "primaryColor": "#1D428A",
+    "secondaryColor": "#139853",
+    "gradientColors": [
+      "#182A53",
+      "#141A24",
+      "#145438"
+    ],
+    "logoPath": "team_logos/min.webp"
+  },
+  "NOP": {
+    "primaryColor": "#0A2240",
+    "secondaryColor": "#BD9D5C",
+    "gradientColors": [
+      "#0F1A2E",
+      "#1C1921",
+      "#605039"
+    ],
+    "logoPath": "team_logos/nop.webp"
+  },
+  "NYK": {
+    "primaryColor": "#F58426",
+    "secondaryColor": "#1F438A",
+    "gradientColors": [
+      "#794420",
+      "#201922",
+      "#1A2A53"
+    ],
+    "logoPath": "team_logos/nyk.webp"
+  },
+  "OKC": {
+    "primaryColor": "#087EC1",
+    "secondaryColor": "#EF3C33",
+    "gradientColors": [
+      "#0E486E",
+      "#1E1925",
+      "#822628"
+    ],
+    "logoPath": "team_logos/okc.webp"
+  },
+  "ORL": {
+    "primaryColor": "#0050B5",
+    "secondaryColor": "#FFFFFF",
+    "gradientColors": [
+      "#0A3068",
+      "#1F202F",
+      "#524F59"
+    ],
+    "logoPath": "team_logos/orl.webp"
+  },
+  "PHI": {
+    "primaryColor": "#1D428A",
+    "secondaryColor": "#C8102E",
+    "gradientColors": [
+      "#182A53",
+      "#1D1322",
+      "#6E1025"
+    ],
+    "logoPath": "team_logos/phi.webp"
+  },
+  "PHX": {
+    "primaryColor": "#E46025",
+    "secondaryColor": "#000000",
+    "gradientColors": [
+      "#7C3820",
+      "#1D141B",
+      "#0A080E"
+    ],
+    "logoPath": "team_logos/phx.webp"
+  },
+  "POR": {
+    "primaryColor": "#CF0A2C",
+    "secondaryColor": "#000000",
+    "gradientColors": [
+      "#720E24",
+      "#1C101B",
+      "#0A080E"
+    ],
+    "logoPath": "team_logos/por.webp"
+  },
+  "SAC": {
+    "primaryColor": "#592D81",
+    "secondaryColor": "#FFFFFF",
+    "gradientColors": [
+      "#361F4E",
+      "#231E2C",
+      "#524F59"
+    ],
+    "logoPath": "team_logos/sac.webp"
+  },
+  "SAS": {
+    "primaryColor": "#000000",
+    "secondaryColor": "#CED8DF",
+    "gradientColors": [
+      "#0A080E",
+      "#1C1A24",
+      "#51525C"
+    ],
+    "logoPath": "team_logos/sas.webp"
+  },
+  "TOR": {
+    "primaryColor": "#BC2126",
+    "secondaryColor": "#D77A7D",
+    "gradientColors": [
+      "#681921",
+      "#261721",
+      "#6C4147"
+    ],
+    "logoPath": "team_logos/tor.webp"
+  },
+  "UTA": {
+    "primaryColor": "#4E008E",
+    "secondaryColor": "#9566BB",
+    "gradientColors": [
+      "#310855",
+      "#1D142A",
+      "#543C6C"
+    ],
+    "logoPath": "team_logos/uta.webp"
+  },
+  "WAS": {
+    "primaryColor": "#002B5C",
+    "secondaryColor": "#E21936",
+    "gradientColors": [
+      "#0A1E3C",
+      "#1D1320",
+      "#7B1529"
+    ],
+    "logoPath": "team_logos/was.webp"
+  }
+}

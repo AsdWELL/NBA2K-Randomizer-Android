@@ -1,0 +1,302 @@
+{
+  "ATL": {
+    "name": "Atlanta Hawks",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg",
+    "logoPath": "team_logos/atl.webp",
+    "assetSha256": "bac5ef17284058c22cb8d1f273ed421dbb661d8adc3d01b6c84739d385bd8d04",
+    "bytes": 26496,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "efe7639e6daac1a103c13a1c3cc0b2d00979397ab70333e9d8ded492ea250504"
+  },
+  "BKN": {
+    "name": "Brooklyn Nets",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg",
+    "logoPath": "team_logos/bkn.webp",
+    "assetSha256": "edd3387257436ae3cce4d3c80cbde28ad3c4880b84e32446ae8101fd4c0e6947",
+    "bytes": 32424,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "6a3b134fbf97503b196848f6c933246a87c33ee623f13022c4cf7219a785ab34"
+  },
+  "BOS": {
+    "name": "Boston Celtics",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg",
+    "logoPath": "team_logos/bos.webp",
+    "assetSha256": "f7c0685d23bc7891370d0cbab4180e3c915e01cf2e406b818d9e68be66a136d8",
+    "bytes": 88554,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "531038092e848f7319e05d1785ef875353d6168c20ce419218503f1cc24cfd4c"
+  },
+  "CHA": {
+    "name": "Charlotte Hornets",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg",
+    "logoPath": "team_logos/cha.webp",
+    "assetSha256": "42c202c8b10ebc1f5484561ecaf5fdd100f41a81fd80f266eabc1c1b08f39597",
+    "bytes": 61848,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "cf2c99a2d619f635920a94b69e20b2efb2babb992d5a821c22b0129e0cc57f46"
+  },
+  "CHI": {
+    "name": "Chicago Bulls",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg",
+    "logoPath": "team_logos/chi.webp",
+    "assetSha256": "9a2c61807ef3497d67427a8f859fdb19155e315ddb49024fdf5caff28b25bde3",
+    "bytes": 37542,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "a11d0d6480b75e4eebca54130d195a462547705c8c7e6b501a11a62d57854068"
+  },
+  "CLE": {
+    "name": "Cleveland Cavaliers",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg",
+    "logoPath": "team_logos/cle.webp",
+    "assetSha256": "aaa60020c8fa60c15c0aff51e2770ab88a0c089883e3a045eed4fef4da820a29",
+    "bytes": 29880,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "ef345729b4d9f69863d2f6f20b80bda21191ecf5f49a40a0a4f428d0864a301b"
+  },
+  "DAL": {
+    "name": "Dallas Mavericks",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg",
+    "logoPath": "team_logos/dal.webp",
+    "assetSha256": "6753194bdd868a452f4d53fc5bc3366aeb6f3c481911e137f9652bdd15b669f6",
+    "bytes": 72376,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "1547494512746c1827808f1650407e675025b20b07bb5bd185093ac49630db5c"
+  },
+  "DEN": {
+    "name": "Denver Nuggets",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg",
+    "logoPath": "team_logos/den.webp",
+    "assetSha256": "68487e3a5e1c4cc8b978ce11c3a22810ee36bcdc213cefa8fd91354ac070baf9",
+    "bytes": 54028,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "4e180a9d1906a726d1eb5d5074ae3468cdf25da5e388a98a112563683b6c8730"
+  },
+  "DET": {
+    "name": "Detroit Pistons",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg",
+    "logoPath": "team_logos/det.webp",
+    "assetSha256": "e678a95aa6298d02bc3c371bbbeb3f4d12bb2d059ec2196e75f06a8b49ffb95a",
+    "bytes": 60988,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "efc20345b37e52206e025a0dbe5b57e28d8f4226b1a70573a9792a2e18595e0b"
+  },
+  "GSW": {
+    "name": "Golden State Warriors",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg",
+    "logoPath": "team_logos/gsw.webp",
+    "assetSha256": "724e8ccdb41ba38f00c6437c97466b0de1ae5629552e19b1a546a9bfcc4677e4",
+    "bytes": 56488,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "99af50c32a1b1c19ede6286cda294e98cd19263d1d2b50cd4b79b0e868c96a0a"
+  },
+  "HOU": {
+    "name": "Houston Rockets",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg",
+    "logoPath": "team_logos/hou.webp",
+    "assetSha256": "d532f7ab516ebd73684a474f0f6251981b21ed1266440935d2383318dc4ab84e",
+    "bytes": 33106,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "9a0fd3d351f0726db427e8bed6db098bf88d15e98582b4b8dfd5a3638d6263f0"
+  },
+  "IND": {
+    "name": "Indiana Pacers",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg",
+    "logoPath": "team_logos/ind.webp",
+    "assetSha256": "a7b1ffb2fce036eb3a59dba6216bf5eda33d22c2abec621393b94e2048a56d2a",
+    "bytes": 33716,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "07b320f178a5bf9a800e1369289b1af59d777feff21936856b6f8cf9ef66ea8a"
+  },
+  "LAC": {
+    "name": "LA Clippers",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg",
+    "logoPath": "team_logos/lac.webp",
+    "assetSha256": "aa7802090a8f62cd0abd4b579de79d9802a77f00f08a0368465e8f3654ef0307",
+    "bytes": 35816,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "6fe94cd7b648afe8a700d2ae7c0a78bec1685adb7374214cbde7251520aa6a5a"
+  },
+  "LAL": {
+    "name": "Los Angeles Lakers",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg",
+    "logoPath": "team_logos/lal.webp",
+    "assetSha256": "240a3730482d519c708c1f110b0c64c9f31225351fcd2c42e2d262ccd3cecbb3",
+    "bytes": 48416,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "5b68f7b92ba7d05878ef7130162c77c1e5e7d4c5ac0608c7bb9f13f995a678b7"
+  },
+  "MEM": {
+    "name": "Memphis Grizzlies",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg",
+    "logoPath": "team_logos/mem.webp",
+    "assetSha256": "c7050f597c3c02614651843c79eea1d2808506c732da5eab6520b3d797910e63",
+    "bytes": 43652,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "677c8053201e90471f0eda3fdd8364c7a598bcba72a7a6e61ed26cbc9ecadcaf"
+  },
+  "MIA": {
+    "name": "Miami Heat",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg",
+    "logoPath": "team_logos/mia.webp",
+    "assetSha256": "dd5aa75879070a9e884ac21332b319eb572d964fa7ea00000ea3ac3b6edf7e8d",
+    "bytes": 39694,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "bb56d6319628bed94e5154d20cef555b20321939e05c37f3af7d9fea486b74b3"
+  },
+  "MIL": {
+    "name": "Milwaukee Bucks",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg",
+    "logoPath": "team_logos/mil.webp",
+    "assetSha256": "c0c1f8bca2e5e94d207eec17bdee9c45c07d10c7db81c0d1fe428f9a28f4b98e",
+    "bytes": 56480,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "1a315b6ea7d465c48fc58d42cea16732089422e631d8453e8f2945032d0ff4c5"
+  },
+  "MIN": {
+    "name": "Minnesota Timberwolves",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg",
+    "logoPath": "team_logos/min.webp",
+    "assetSha256": "4af28b732f39a412f89243a80dd02dd004579e18a376bfb560f552acd408d711",
+    "bytes": 68022,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "e23cca4da95fe6a0629cd0a425e5dbefbf410948abf7499718d8fb858df5fa9d"
+  },
+  "NOP": {
+    "name": "New Orleans Pelicans",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg",
+    "logoPath": "team_logos/nop.webp",
+    "assetSha256": "71c98a19509073f2ad5abc5e3c06945c71e1e5342b51687121b9f36808cc7b43",
+    "bytes": 50284,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "3d74bfcf573428a09814ddae46db420a31dfe5e77faf75b0d7da7b1649ba93b1"
+  },
+  "NYK": {
+    "name": "New York Knicks",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg",
+    "logoPath": "team_logos/nyk.webp",
+    "assetSha256": "49b4b1923cddaefd3fbc858510b3c7ffa8a7754b6bc861078be672c48ad8fa24",
+    "bytes": 61762,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "42e914c5226c3ff71fa09fe018e8604a4abb6a935e1896e5414733d6cd5fcde9"
+  },
+  "OKC": {
+    "name": "Oklahoma City Thunder",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg",
+    "logoPath": "team_logos/okc.webp",
+    "assetSha256": "9c03d963932d4638ca43726af5f1b7bc4068ae61f62db6921794ca27f0ab4e33",
+    "bytes": 55356,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "fb684464e11e07989b3121108b54f12fafc85631644ad534f3fef53fd9927d89"
+  },
+  "ORL": {
+    "name": "Orlando Magic",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg",
+    "logoPath": "team_logos/orl.webp",
+    "assetSha256": "17ae453e974c281a7c06483e34032c4b7de5cc0af6215fa048815fcb44324376",
+    "bytes": 50258,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "aa38562ae665b4266e21f38698abdd2b45bb5a099e23246973a6bd8b71f056bf"
+  },
+  "PHI": {
+    "name": "Philadelphia 76ers",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg",
+    "logoPath": "team_logos/phi.webp",
+    "assetSha256": "b4938130cf7e7ac894d422d4490662b8e64a3a45c380263b150230702da14b0e",
+    "bytes": 26576,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "1e3fbaf4f2d48a4e8e3ce38cea06af858f1ac103e24d16cfb64728d39e29780d"
+  },
+  "PHX": {
+    "name": "Phoenix Suns",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg",
+    "logoPath": "team_logos/phx.webp",
+    "assetSha256": "8bef05cfb44673c7dbc2986a91bfd0e2f8b37a5a181fff5bae7e4979050de60f",
+    "bytes": 37512,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "b4ec319fc4551e87c13bdfbe4eddcaeb38701a2a946fc977887669bbb6bb06e1"
+  },
+  "POR": {
+    "name": "Portland Trail Blazers",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg",
+    "logoPath": "team_logos/por.webp",
+    "assetSha256": "61fba3cff152fbe5b1c955d5b2e4439893f2adbbac262fd1031da20692a4c575",
+    "bytes": 32928,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "65fbdafe950a7064f5303a1a45942b1519061cf9f56681e304763c81f87ca719"
+  },
+  "SAC": {
+    "name": "Sacramento Kings",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg",
+    "logoPath": "team_logos/sac.webp",
+    "assetSha256": "3d56a4d0fadd4cf4786dce923ae65d61e7ba087d250ab42926180bf1221af404",
+    "bytes": 25334,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "36bcebbe9c06361db15791796bd6fd1ee39dd88047b1ecb7d3a00702617141cf"
+  },
+  "SAS": {
+    "name": "San Antonio Spurs",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg",
+    "logoPath": "team_logos/sas.webp",
+    "assetSha256": "78af3aca74c3b2400523afa430b2b37430384b8a97ef992c6f4a382b2ba00ea9",
+    "bytes": 22480,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "c4df842e0d660dbc6dd1f8e523b1ca03dd2cfee314624071a6ab8425ab885271"
+  },
+  "TOR": {
+    "name": "Toronto Raptors",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg",
+    "logoPath": "team_logos/tor.webp",
+    "assetSha256": "60007a630c092f83dd580cd5cc56d239034df18dd77879e60c6a159d0a9d53df",
+    "bytes": 30028,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "cb754caf37f8132f366e20d5af618575c314bc7d716253566d11932e4d723883"
+  },
+  "UTA": {
+    "name": "Utah Jazz",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg",
+    "logoPath": "team_logos/uta.webp",
+    "assetSha256": "41556328e772561bcf879d98a7f0f1b3a605918e2834cadc87cb99e4d2db1ef9",
+    "bytes": 9926,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "f1df72b502f198c452085fc01dcfcb1f352a93a5fa085cb0314bd0fa1aea1358"
+  },
+  "WAS": {
+    "name": "Washington Wizards",
+    "sourceUrl": "https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg",
+    "logoPath": "team_logos/was.webp",
+    "assetSha256": "1d326e19f19320f330c41b57f9b2cf4116fb59e8bbe02ff8be5a281fd506a250",
+    "bytes": 52108,
+    "width": 512,
+    "height": 512,
+    "sourceSha256": "4e99c8f715c1af7e5cce17d507d5a4b21cf83f3c721cbb526f1b8597d58660b4"
+  }
+}
