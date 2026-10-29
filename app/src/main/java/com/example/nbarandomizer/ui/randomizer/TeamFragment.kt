@@ -24,6 +24,7 @@ import com.example.nbarandomizer.ui.playerDetails.PlayerDetailsFragment
 import com.example.nbarandomizer.ui.models.TeamSlot
 import com.example.nbarandomizer.viewModels.SharedViewModel
 import com.example.nbarandomizer.viewModels.RandomizerViewModel
+import com.google.android.material.transition.platform.MaterialContainerTransform
 
 class TeamFragment : Fragment(), IPlayerCardListener {
     companion object {
@@ -109,9 +110,15 @@ class TeamFragment : Fragment(), IPlayerCardListener {
         if (randomizeButton != null) {
             enterTransition = createEnterTransformation(randomizeButton, binding.teamContainer) {
                 randomizeButton.hide()
+            }.apply {
+                fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
+                isElevationShadowEnabled = false
             }
             returnTransition = createReturnTransformation(binding.teamContainer, randomizeButton) {
                 randomizeButton.show()
+            }.apply {
+                fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
+                isElevationShadowEnabled = false
             }
         }
 

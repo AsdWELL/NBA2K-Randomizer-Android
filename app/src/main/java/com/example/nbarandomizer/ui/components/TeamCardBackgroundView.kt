@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.target.Target
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.ui.providers.TeamAppearanceProvider
 
@@ -21,7 +22,7 @@ class TeamCardBackgroundView(
     private val gradient = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, fallbackColors).apply {
         cornerRadius = cornerRadiusPx
     }
-    private val logoSize = logo.layoutParams.width
+    private val logoSize = logo.layoutParams.width.takeIf { it > 0 } ?: Target.SIZE_ORIGINAL
 
     init {
         background.background = gradient

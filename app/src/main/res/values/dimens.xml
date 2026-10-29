@@ -5,6 +5,8 @@
     <dimen name="history_player_photo_size">80dp</dimen>
     <dimen name="history_player_text_spacing">10dp</dimen>
     <dimen name="team_player_card_corner_radius">16dp</dimen>
+    <dimen name="team_player_card_margin">4dp</dimen>
+    <dimen name="team_player_card_top_inset">14dp</dimen>
     <dimen name="bottom_navigation_width">208dp</dimen>
     <dimen name="bottom_navigation_height">56dp</dimen>
     <dimen name="bottom_navigation_blur_radius">16dp</dimen>
