@@ -1,13 +1,20 @@
 package com.example.nbarandomizer.ui.playerDetails
 
 import android.os.Bundle
+import android.content.res.ColorStateList
 import android.transition.TransitionSet
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.core.os.bundleOf
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -27,9 +34,14 @@ import com.example.nbarandomizer.extensions.submitOnEnter
 import com.example.nbarandomizer.models.IPlayerBase
 import com.example.nbarandomizer.models.PlayerDetails
 import com.example.nbarandomizer.models.SearchPlayerResult
+import com.example.nbarandomizer.ui.components.TeamCardBackgroundView
+import com.example.nbarandomizer.ui.providers.TeamAppearanceProvider
 import com.example.nbarandomizer.viewModels.PlayerDetailsViewModel
 import com.example.nbarandomizer.viewModels.SharedViewModel
 import com.google.android.material.tabs.TabLayoutMediator
+import com.google.android.material.shape.RelativeCornerSize
+import com.google.android.material.shape.ShapeAppearanceModel
+import com.google.android.material.transition.platform.MaterialContainerTransform
 import kotlinx.serialization.json.Json
 import java.io.File
 import android.widget.Toast
@@ -65,23 +77,76 @@ class PlayerDetailsFragment : Fragment() {
     private val detailsViewModel: PlayerDetailsViewModel by viewModels()
     private var tabMediator: TabLayoutMediator? = null
     private var enterFinished = false
+    private var previousLightStatusBars: Boolean? = null
+    private var fullscreenParent: ViewGroup? = null
+    private var parentClippedToPadding = true
     private val readyPages = mutableSetOf<Class<out Fragment>>()
 
     private fun setMainInfo() {
         val player = detailsViewModel.player
         with(binding) {
-            listOf(photo, smallPhoto).forEach {
-                Glide.with(root)
-                    .load(player.photoUrl)
-                    .signature(ObjectKey("${player.team}_${player.photoUrl}"))
-                    .circleCrop()
-                    .into(it)
-            }
+            Glide.with(root)
+                .load(player.photoUrl)
+                .signature(ObjectKey("${player.team}_${player.photoUrl}"))
+                .fitCenter()
+                .into(photo)
+            Glide.with(root)
+                .load(player.photoUrl)
+                .signature(ObjectKey("${player.team}_${player.photoUrl}"))
+                .circleCrop()
+                .into(smallPhoto)
             name.text = player.name
             smallName.text = detailsViewModel.nicknameDraft.ifBlank { player.name }
-            team.text = "Team: ${player.team}"
+            team.text = player.team
+            collapsedDetails.text = player.team
             overallCardView.bind(player.overall)
+            collapsedOverall.bind(player.overall)
+            val appearances = TeamAppearanceProvider.get(requireContext())
+            TeamCardBackgroundView(teamBackground, teamLogo, 0f, appearances).bind(player.team)
+            TeamCardBackgroundView(collapsedTeamBackground, collapsedTeamLogo, 0f, appearances)
+                .bind(player.team)
         }
+    }
+
+    private fun configureSystemInsets() {
+        val header = binding
+        val window = requireActivity().window
+        previousLightStatusBars = WindowCompat.getInsetsController(window, window.decorView)
+            .isAppearanceLightStatusBars
+        val toolbarHeight = header.toolbar.layoutParams.height
+        val overallTopMargin = resources.getDimensionPixelSize(R.dimen.player_details_overall_top_margin)
+        ViewCompat.setOnApplyWindowInsetsListener(header.root) { root, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val parent = root.parent as? ViewGroup
+            if (fullscreenParent == null && parent != null) {
+                fullscreenParent = parent
+                parentClippedToPadding = parent.clipToPadding
+                parent.clipToPadding = false
+            }
+            // MainActivity reserves the status-bar inset on the shared container.
+            // Extend this fragment into that space without moving the other screens.
+            root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin = -(parent?.paddingTop ?: 0)
+            }
+            header.heroContent.updatePadding(top = toolbarHeight + systemBars.top)
+            header.toolbar.updateLayoutParams { height = toolbarHeight + systemBars.top }
+            header.collapsedBackground.updateLayoutParams { height = toolbarHeight + systemBars.top }
+            header.toolbar.updatePadding(top = systemBars.top)
+            header.collapsingToolbar.minimumHeight = toolbarHeight + systemBars.top
+            header.overallLayout.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin = overallTopMargin + systemBars.top
+            }
+            insets
+        }
+        ViewCompat.requestApplyInsets(header.root)
+        updateHeaderChrome()
+    }
+
+    private fun updateHeaderChrome() {
+        val window = requireActivity().window
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = false
+        val arrowColor = ContextCompat.getColor(requireContext(), R.color.roster_player_name)
+        binding.backBtn.imageTintList = ColorStateList.valueOf(arrowColor)
     }
 
     override fun onCreateView(
@@ -96,14 +161,21 @@ class PlayerDetailsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         postponeEnterTransition()
         enterFinished = savedInstanceState != null
+        configureSystemInsets()
         setMainInfo()
-        if (!detailsViewModel.nicknameEditable) binding.nickname.gone()
+        if (!detailsViewModel.nicknameEditable) binding.nicknameLayout.gone()
         binding.nickname.setText(detailsViewModel.nicknameDraft)
         binding.nickname.doAfterTextChanged {
             detailsViewModel.nicknameDraft = it?.toString().orEmpty()
             binding.smallName.text = detailsViewModel.nicknameDraft.ifBlank { detailsViewModel.player.name }
         }
         binding.nickname.submitOnEnter(EditorInfo.IME_ACTION_DONE)
+        binding.nicknameLayout.setEndIconOnClickListener {
+            binding.nickname.requestFocus()
+            binding.nickname.setSelection(binding.nickname.text?.length ?: 0)
+            WindowCompat.getInsetsController(requireActivity().window, binding.root)
+                .show(WindowInsetsCompat.Type.ime())
+        }
         binding.backBtn.setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
@@ -112,21 +184,22 @@ class PlayerDetailsFragment : Fragment() {
             val percentage = if (total == 0) 0f else abs(verticalOffset).toFloat() / total
             binding.expandedHeader.alpha = (1f - percentage * 1.5f).coerceIn(0f, 1f)
             binding.collapsedHeader.alpha = percentage
+            binding.collapsedBackground.alpha = percentage
         }
 
         detailsViewModel.details.observe(viewLifecycleOwner) { details ->
             if (details == null) {
-                binding.nickname.gone()
+                binding.nicknameLayout.gone()
                 return@observe
             }
-            if (detailsViewModel.nicknameEditable) binding.nickname.show()
+            if (detailsViewModel.nicknameEditable) binding.nicknameLayout.show()
             if (binding.nickname.text.toString() != detailsViewModel.nicknameDraft) {
                 binding.nickname.setText(detailsViewModel.nicknameDraft)
             }
-            binding.height.text = "Height: ${details.height}cm"
-            binding.position.text = "Position: ${details.position}"
-            binding.height.show()
-            binding.position.show()
+            binding.team.text = listOf(details.team, details.position, "${details.height}cm")
+                .filter { it.isNotBlank() }
+                .joinToString(" · ")
+            binding.collapsedDetails.text = binding.team.text
             if (binding.viewPager.adapter == null) {
                 binding.viewPager.offscreenPageLimit = 2
                 binding.viewPager.adapter = PlayerDetailsViewPagerAdapter(this)
@@ -173,21 +246,40 @@ class PlayerDetailsFragment : Fragment() {
             return
         }
         val sourcePhoto = source.findViewById<View>(R.id.photo)
+        // ImageViews draw without a DST_OUT mask in the transition overlay.
+        // Keep the source portrait circular through the transform's own clipping.
+        val sourcePhotoShape = ShapeAppearanceModel.builder()
+            .setAllCornerSizes(RelativeCornerSize(0.5f))
+            .build()
         enterTransition = TransitionSet().apply {
             ordering = TransitionSet.ORDERING_TOGETHER
             addTransition(createEnterTransformation(source, binding.root) {
                 enterFinished = true
                 if (detailsViewModel.details.value != null) _binding?.viewPager?.show()
+            }.apply {
+                isElevationShadowEnabled = false
+                fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
             })
             if (sourcePhoto != null) {
-                addTransition(createEnterTransformation(sourcePhoto, binding.photoContainer))
+                addTransition(createEnterTransformation(sourcePhoto, binding.photoContainer).apply {
+                    startShapeAppearanceModel = sourcePhotoShape
+                    isElevationShadowEnabled = false
+                    fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
+                })
             }
         }
         returnTransition = TransitionSet().apply {
             ordering = TransitionSet.ORDERING_TOGETHER
-            addTransition(createReturnTransformation(binding.root, source))
+            addTransition(createReturnTransformation(binding.root, source).apply {
+                isElevationShadowEnabled = false
+                fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
+            })
             if (sourcePhoto != null) {
-                addTransition(createReturnTransformation(binding.photoContainer, sourcePhoto))
+                addTransition(createReturnTransformation(binding.photoContainer, sourcePhoto).apply {
+                    endShapeAppearanceModel = sourcePhotoShape
+                    isElevationShadowEnabled = false
+                    fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
+                })
             }
         }
     }
@@ -207,6 +299,15 @@ class PlayerDetailsFragment : Fragment() {
         tabMediator?.detach()
         tabMediator = null
         binding.viewPager.adapter = null
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
+        fullscreenParent?.clipToPadding = parentClippedToPadding
+        fullscreenParent = null
+        previousLightStatusBars?.let { light ->
+            activity?.window?.let { window ->
+                WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = light
+            }
+        }
+        previousLightStatusBars = null
         readyPages.clear()
         super.onDestroyView()
         _binding = null

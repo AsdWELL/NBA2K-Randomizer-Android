@@ -15,6 +15,8 @@
     <dimen name="team_player_card_corner_radius">16dp</dimen>
     <dimen name="team_player_card_margin">4dp</dimen>
     <dimen name="team_player_card_top_inset">14dp</dimen>
+    <dimen name="player_details_photo_height">260dp</dimen>
+    <dimen name="player_details_overall_top_margin">76dp</dimen>
     <dimen name="bottom_navigation_width">208dp</dimen>
     <dimen name="bottom_navigation_height">56dp</dimen>
     <dimen name="bottom_navigation_blur_radius">16dp</dimen>

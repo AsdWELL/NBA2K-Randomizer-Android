@@ -78,8 +78,8 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
         // Reuse the same photo and text views: a photo/name row followed by the description.
         infoRoot.orientation = LinearLayout.VERTICAL
         header.removeView(binding.info.details)
-        infoRoot.removeView(binding.info.photo)
-        header.addView(binding.info.photo, 0, LinearLayout.LayoutParams(photoSize, photoSize))
+        infoRoot.removeView(binding.info.photoContainer)
+        header.addView(binding.info.photoContainer, 0, LinearLayout.LayoutParams(photoSize, photoSize))
         infoRoot.addView(binding.info.details)
         header.orientation = LinearLayout.HORIZONTAL
         header.gravity = Gravity.CENTER_VERTICAL

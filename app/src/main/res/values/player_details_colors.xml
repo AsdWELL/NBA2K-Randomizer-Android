@@ -1,0 +1,7 @@
+<resources>
+    <color name="player_details_nickname_background">#8016121F</color>
+    <color name="player_details_nickname_accent">#D4B9F6</color>
+    <color name="player_details_attribute_background">#F0EDF5</color>
+    <color name="player_details_attribute_summary">#EBE7F1</color>
+    <color name="player_details_attribute_track">#D5CFDF</color>
+</resources>

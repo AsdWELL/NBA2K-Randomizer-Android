@@ -8,16 +8,19 @@ import com.example.nbarandomizer.databinding.ItemPlayerAttributesBinding
 import com.example.nbarandomizer.models.AttributeRatings
 
 class AttributesViewHolder(private val binding: ItemPlayerAttributesBinding) : RecyclerView.ViewHolder(binding.root) {
-    fun bind(attributeRatings: AttributeRatings) {
-        val singleAttributeAdapter = SingleAttributeAdapter()
-        singleAttributeAdapter.ratingsCollection = attributeRatings.parameters
+    private val singleAttributeAdapter = SingleAttributeAdapter()
 
+    init {
         with(binding) {
-            attributeCard.bind(attributeRatings.rating, attributeName)
-
             singleAttributeRecyclerView.layoutManager = LinearLayoutManager(itemView.context)
             singleAttributeRecyclerView.adapter = singleAttributeAdapter
         }
+    }
+
+    fun bind(attributeRatings: AttributeRatings) {
+        binding.attributeSummary.bind(attributeRatings.rating, summary = true)
+        singleAttributeAdapter.ratingsCollection = attributeRatings.parameters
+        singleAttributeAdapter.notifyDataSetChanged()
     }
 }
 

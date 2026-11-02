@@ -8,7 +8,7 @@ import com.example.nbarandomizer.models.Rating
 
 class SingleAttributeViewHolder(private val binding: ItemAttributeBinding) : RecyclerView.ViewHolder(binding.root) {
     fun bind(rating: Rating) {
-        binding.attributeCard.bind(rating, binding.attributeName)
+        binding.root.bind(rating)
     }
 }
 

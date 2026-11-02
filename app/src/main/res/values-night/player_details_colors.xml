@@ -1,0 +1,5 @@
+<resources>
+    <color name="player_details_attribute_background">#1A1622</color>
+    <color name="player_details_attribute_summary">#211C2A</color>
+    <color name="player_details_attribute_track">#332B40</color>
+</resources>
