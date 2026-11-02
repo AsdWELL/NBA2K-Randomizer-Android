@@ -18,6 +18,14 @@
     <string name="show_history_label">Посмотреть историю</string>
     <string name="players_count_text_view_initial_value">Игроков: 1</string>
     <string name="history_label">История</string>
+    <string name="history_game_number">Игра %1$d</string>
+    <string name="history_team_number">Команда %1$d</string>
+    <plurals name="history_teams_count">
+        <item quantity="one">%d команда</item>
+        <item quantity="few">%d команды</item>
+        <item quantity="many">%d команд</item>
+        <item quantity="other">%d команды</item>
+    </plurals>
     <string name="used_players_label">Использовано</string>
     <string name="remaining_players_label">Осталось</string>
     <string name="games_count_label">Сыграно матчей</string>

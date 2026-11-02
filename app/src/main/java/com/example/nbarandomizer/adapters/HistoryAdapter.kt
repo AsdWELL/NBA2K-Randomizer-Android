@@ -1,9 +1,11 @@
 package com.example.nbarandomizer.adapters
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.nbarandomizer.R
 import com.example.nbarandomizer.databinding.ItemGameBinding
 import com.example.nbarandomizer.models.Game
 
@@ -20,6 +22,8 @@ class HistoryViewHolder(
 
     init {
         setupRecyclerView()
+        binding.firstTeamLabel.root.text = itemView.context.getString(R.string.history_team_number, 1)
+        binding.secondTeamLabel.root.text = itemView.context.getString(R.string.history_team_number, 2)
     }
 
     private fun setupRecyclerView() {
@@ -35,7 +39,11 @@ class HistoryViewHolder(
         singleGameAdapter.submitList(game.usedPlayers)
         gridLayoutManager.spanCount = game.teamsCount
 
-        binding.gameLabel.text = "Игра ${index + 1}"
+        binding.gameLabel.text = itemView.context.getString(R.string.history_game_number, index + 1)
+        binding.teamsCountLabel.text = itemView.resources.getQuantityString(
+            R.plurals.history_teams_count, game.teamsCount, game.teamsCount
+        )
+        binding.teamLabels.visibility = if (game.teamsCount > 1) View.VISIBLE else View.GONE
     }
 }
 

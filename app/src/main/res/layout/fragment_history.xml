@@ -72,7 +72,7 @@
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:paddingVertical="25dp"
+                        android:paddingVertical="@dimen/history_stats_vertical_padding"
                         android:paddingHorizontal="20dp">
 
                         <androidx.constraintlayout.widget.Guideline
@@ -92,23 +92,12 @@
                             app:layout_constraintGuide_percent="0.66"/>
 
                         <TextView
-                            android:id="@+id/stat_label"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Статистика"
-                            android:textSize="20sp"
-                            android:textStyle="bold|italic"
-                            app:layout_constraintStart_toStartOf="@+id/used_players_label"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <TextView
                             android:id="@+id/used_players_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintEnd_toStartOf="@id/guideline1"
-                            app:layout_constraintTop_toBottomOf="@id/stat_label"
-                            android:layout_marginTop="5dp"
+                            app:layout_constraintTop_toTopOf="parent"
                             android:textSize="30sp"
                             android:textStyle="bold"
                             android:textColor="?attr/colorPrimary"/>
@@ -128,8 +117,7 @@
                             android:layout_height="wrap_content"
                             app:layout_constraintStart_toEndOf="@id/guideline1"
                             app:layout_constraintEnd_toStartOf="@id/guideline2"
-                            app:layout_constraintTop_toBottomOf="@id/stat_label"
-                            android:layout_marginTop="5dp"
+                            app:layout_constraintTop_toTopOf="parent"
                             android:textSize="30sp"
                             android:textStyle="bold"
                             android:textColor="?attr/colorTertiary"/>
@@ -149,8 +137,7 @@
                             android:layout_height="wrap_content"
                             app:layout_constraintStart_toEndOf="@id/guideline2"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/stat_label"
-                            android:layout_marginTop="5dp"
+                            app:layout_constraintTop_toTopOf="parent"
                             android:textSize="30sp"
                             android:textStyle="bold"
                             android:textColor="?attr/colorError"/>
@@ -183,7 +170,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="5dp"
-        android:paddingHorizontal="5dp"
+        android:paddingHorizontal="@dimen/history_list_horizontal_padding"
+        android:paddingVertical="8dp"
+        android:clipToPadding="false"
         tools:listitem="@layout/item_game"
         android:nestedScrollingEnabled="true"
         style="@android:style/Widget.Material.ScrollView"

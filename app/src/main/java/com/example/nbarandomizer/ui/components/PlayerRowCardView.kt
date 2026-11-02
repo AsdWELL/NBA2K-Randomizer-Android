@@ -1,11 +1,13 @@
 package com.example.nbarandomizer.ui.components
 
 import android.text.TextUtils
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.updateLayoutParams
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.databinding.ItemPlayerBinding
@@ -49,36 +51,61 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
     private fun configureHistory() {
         binding.root.isClickable = false
         binding.overallCardView.visibility = View.GONE
-        binding.playerContent.orientation = LinearLayout.VERTICAL
-        binding.playerContent.gravity = Gravity.CENTER_HORIZONTAL
-        binding.info.root.orientation = LinearLayout.VERTICAL
-        binding.info.root.updateLayoutParams<LinearLayout.LayoutParams> {
-            width = ViewGroup.LayoutParams.MATCH_PARENT
-            weight = 0f
+        val resources = binding.root.resources
+        val margin = resources.getDimensionPixelSize(R.dimen.history_player_card_margin)
+        binding.root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            setMargins(margin, margin, margin, margin)
+            marginStart = margin
+            marginEnd = margin
         }
+        val horizontalPadding = resources.getDimensionPixelSize(R.dimen.history_player_horizontal_padding)
+        val verticalPadding = resources.getDimensionPixelSize(R.dimen.history_player_vertical_padding)
+        binding.playerContent.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding)
+        binding.teamLogo.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            width = 0
+            startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+        }
+        configureHistoryInfo()
+    }
 
-        val photoSize = binding.root.resources.getDimensionPixelSize(R.dimen.history_player_photo_size)
-        val textSpacing = binding.root.resources.getDimensionPixelSize(R.dimen.history_player_text_spacing)
-        binding.info.photo.updateLayoutParams<LinearLayout.LayoutParams> {
-            width = photoSize
-            height = photoSize
-            gravity = Gravity.CENTER_HORIZONTAL
-        }
-        binding.info.textContent.updateLayoutParams<LinearLayout.LayoutParams> {
+    private fun configureHistoryInfo() {
+        val resources = binding.root.resources
+        val photoSize = resources.getDimensionPixelSize(R.dimen.history_player_photo_size)
+        val textSpacing = resources.getDimensionPixelSize(R.dimen.history_player_text_spacing)
+        val infoRoot = binding.info.root
+        val header = binding.info.textContent
+
+        // Reuse the same photo and text views: a photo/name row followed by the description.
+        infoRoot.orientation = LinearLayout.VERTICAL
+        header.removeView(binding.info.details)
+        infoRoot.removeView(binding.info.photo)
+        header.addView(binding.info.photo, 0, LinearLayout.LayoutParams(photoSize, photoSize))
+        infoRoot.addView(binding.info.details)
+        header.orientation = LinearLayout.HORIZONTAL
+        header.gravity = Gravity.CENTER_VERTICAL
+        header.updateLayoutParams<LinearLayout.LayoutParams> {
             width = ViewGroup.LayoutParams.MATCH_PARENT
             weight = 0f
             marginStart = 0
             marginEnd = 0
-            topMargin = textSpacing
         }
         binding.info.name.apply {
-            textAlignment = View.TEXT_ALIGNMENT_CENTER
-            maxLines = 1
+            textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.history_player_name_size))
+            updateLayoutParams<LinearLayout.LayoutParams> {
+                width = 0
+                weight = 1f
+                marginStart = textSpacing
+            }
         }
-        binding.info.details.textAlignment = View.TEXT_ALIGNMENT_CENTER
-        binding.info.details.updateLayoutParams<LinearLayout.LayoutParams> {
-            topMargin = textSpacing
+        binding.info.details.apply {
+            textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.history_player_details_size))
+            updateLayoutParams<LinearLayout.LayoutParams> {
+                topMargin = textSpacing
+            }
         }
     }
 }

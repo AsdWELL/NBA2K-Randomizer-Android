@@ -2,8 +2,16 @@
     <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>
-    <dimen name="history_player_photo_size">80dp</dimen>
-    <dimen name="history_player_text_spacing">10dp</dimen>
+    <dimen name="history_player_photo_size">40dp</dimen>
+    <dimen name="history_player_text_spacing">6dp</dimen>
+    <dimen name="history_player_name_size">13sp</dimen>
+    <dimen name="history_player_details_size">11sp</dimen>
+    <dimen name="history_player_card_margin">4dp</dimen>
+    <dimen name="history_player_horizontal_padding">8dp</dimen>
+    <dimen name="history_player_vertical_padding">9dp</dimen>
+    <dimen name="history_game_spacing">24dp</dimen>
+    <dimen name="history_list_horizontal_padding">8dp</dimen>
+    <dimen name="history_stats_vertical_padding">12dp</dimen>
     <dimen name="team_player_card_corner_radius">16dp</dimen>
     <dimen name="team_player_card_margin">4dp</dimen>
     <dimen name="team_player_card_top_inset">14dp</dimen>
