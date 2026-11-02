@@ -1,4 +1,7 @@
 <resources>
+    <declare-styleable name="RatingView">
+        <attr name="ratingValueTextSize" format="dimension" />
+    </declare-styleable>
     <declare-styleable name="GlassFloatingActionButton">
         <attr name="glowEnabled" format="boolean" />
     </declare-styleable>

@@ -3,10 +3,12 @@ package com.example.nbarandomizer.ui.components
 import android.animation.ValueAnimator
 import android.content.Context
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
+import androidx.core.content.withStyledAttributes
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.databinding.ViewRatingContentBinding
 import com.example.nbarandomizer.models.Rating
@@ -22,6 +24,10 @@ class RatingView @JvmOverloads constructor(
     private var aggregatedVisible = false
 
     init {
+        context.withStyledAttributes(attrs, R.styleable.RatingView, defStyleAttr, 0) {
+            binding.ratingValue.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                getDimension(R.styleable.RatingView_ratingValueTextSize, binding.ratingValue.textSize))
+        }
         cardElevation = 5f
         preventCornerOverlap = false
         clipToOutline = false

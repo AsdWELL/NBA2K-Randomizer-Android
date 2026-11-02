@@ -136,7 +136,8 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="top|end"
                     android:layout_marginTop="@dimen/player_details_overall_top_margin"
-                    android:layout_marginEnd="20dp"
+                    android:layout_marginEnd="8dp"
+                    android:padding="@dimen/player_details_overall_glow_inset"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:clipChildren="false"
@@ -144,16 +145,11 @@
 
                     <com.example.nbarandomizer.ui.components.RatingView
                         android:id="@+id/overallCardView"
-                        style="@style/ratingCard" />
-
-                    <TextView
-                        android:id="@+id/overall"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/overallText"
-                        android:textColor="@color/roster_player_details"
-                        android:textSize="12sp" />
+                        style="@style/ratingCard"
+                        android:layout_width="@dimen/player_details_overall_size"
+                        android:layout_height="@dimen/player_details_overall_size"
+                        app:cardCornerRadius="18dp"
+                        app:ratingValueTextSize="30sp" />
                 </LinearLayout>
             </FrameLayout>
 
@@ -184,6 +180,8 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 app:layout_collapseMode="pin">
 
                 <ImageView
@@ -199,6 +197,8 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
+                    android:paddingVertical="8dp"
+                    android:paddingEnd="@dimen/player_details_toolbar_end_inset"
                     android:clipChildren="false"
                     android:clipToPadding="false"
                     android:alpha="0">

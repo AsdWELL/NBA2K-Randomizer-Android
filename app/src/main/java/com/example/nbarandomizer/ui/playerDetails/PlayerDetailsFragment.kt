@@ -20,6 +20,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.FitCenter
 import com.bumptech.glide.signature.ObjectKey
 import com.example.nbarandomizer.App
 import com.example.nbarandomizer.R
@@ -36,6 +37,7 @@ import com.example.nbarandomizer.models.PlayerDetails
 import com.example.nbarandomizer.models.SearchPlayerResult
 import com.example.nbarandomizer.ui.components.TeamCardBackgroundView
 import com.example.nbarandomizer.ui.providers.TeamAppearanceProvider
+import com.example.nbarandomizer.ui.transformations.BottomBlurTransformation
 import com.example.nbarandomizer.viewModels.PlayerDetailsViewModel
 import com.example.nbarandomizer.viewModels.SharedViewModel
 import com.google.android.material.tabs.TabLayoutMediator
@@ -88,7 +90,7 @@ class PlayerDetailsFragment : Fragment() {
             Glide.with(root)
                 .load(player.photoUrl)
                 .signature(ObjectKey("${player.team}_${player.photoUrl}"))
-                .fitCenter()
+                .transform(FitCenter(), BottomBlurTransformation())
                 .into(photo)
             Glide.with(root)
                 .load(player.photoUrl)
