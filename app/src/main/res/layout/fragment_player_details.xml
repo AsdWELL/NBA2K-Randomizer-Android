@@ -12,6 +12,8 @@
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:elevation="0dp"
+        android:stateListAnimator="@null"
         android:background="@android:color/transparent">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
@@ -50,13 +52,20 @@
                     android:background="@drawable/player_details_header_shade"
                     android:importantForAccessibility="no" />
 
+                <View
+                    android:id="@+id/header_bottom_fade"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/player_details_header_fade_height"
+                    android:layout_gravity="bottom"
+                    android:importantForAccessibility="no" />
+
                 <LinearLayout
                     android:id="@+id/hero_content"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingTop="?attr/actionBarSize"
-                    android:paddingBottom="20dp">
+                    android:paddingBottom="@dimen/player_details_header_fade_height">
 
                     <FrameLayout
                         android:id="@+id/photo_container"

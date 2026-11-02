@@ -2,6 +2,7 @@ package com.example.nbarandomizer.ui.playerDetails
 
 import android.os.Bundle
 import android.content.res.ColorStateList
+import android.graphics.drawable.GradientDrawable
 import android.transition.TransitionSet
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.core.os.bundleOf
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -42,6 +44,7 @@ import com.example.nbarandomizer.ui.transformations.BottomBlurTransformation
 import com.example.nbarandomizer.viewModels.PlayerDetailsViewModel
 import com.example.nbarandomizer.viewModels.SharedViewModel
 import com.google.android.material.shape.RelativeCornerSize
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.shape.ShapeAppearanceModel
 import com.google.android.material.transition.platform.MaterialContainerTransform
 import kotlinx.serialization.json.Json
@@ -106,6 +109,11 @@ class PlayerDetailsFragment : Fragment() {
             TeamCardBackgroundView(teamBackground, teamLogo, 0f, appearances).bind(player.team)
             TeamCardBackgroundView(collapsedTeamBackground, collapsedTeamLogo, 0f, appearances)
                 .bind(player.team)
+            val contentColor = MaterialColors.getColor(root, android.R.attr.colorBackground)
+            headerBottomFade.background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(ColorUtils.setAlphaComponent(contentColor, 0), contentColor)
+            )
         }
     }
 
