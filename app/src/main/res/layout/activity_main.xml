@@ -116,82 +116,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <com.example.nbarandomizer.ui.components.BlurredNavigationLayout
+        <com.example.nbarandomizer.ui.components.GlassNavigationView
             android:id="@+id/bottom_navigation"
             android:layout_width="@dimen/bottom_navigation_width"
             android:layout_height="@dimen/bottom_navigation_height"
             android:layout_marginBottom="@dimen/bottom_navigation_bottom_margin"
-            android:background="@drawable/bottom_navigation_background"
-            android:clipChildren="false"
-            android:elevation="6dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <com.example.nbarandomizer.ui.components.DropNavigationIndicatorView
-                android:id="@+id/bottom_navigation_indicator"
-                android:layout_width="@dimen/bottom_navigation_item_size"
-                android:layout_height="@dimen/bottom_navigation_item_size"
-                android:layout_marginTop="4dp"
-                android:importantForAccessibility="no"
-                android:visibility="invisible" />
-
-            <LinearLayout
-                android:id="@+id/bottom_navigation_items"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp">
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/tournament_navigation"
-                android:layout_width="@dimen/bottom_navigation_item_size"
-                android:layout_height="@dimen/bottom_navigation_item_size"
-                android:background="@android:color/transparent"
-                android:contentDescription="@string/navigation_tournament"
-                android:padding="12dp"
-                android:tooltipText="@string/navigation_tournament"
-                app:srcCompat="@drawable/emoji_events_24px"
-                android:defaultFocusHighlightEnabled="false"
-                app:tint="@color/bottom_navigation_icon_tint" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/randomizer_navigation"
-                android:layout_width="@dimen/bottom_navigation_item_size"
-                android:layout_height="@dimen/bottom_navigation_item_size"
-                android:background="@android:color/transparent"
-                android:contentDescription="@string/navigation_randomizer"
-                android:padding="12dp"
-                android:tooltipText="@string/navigation_randomizer"
-                app:srcCompat="@drawable/dices_24px"
-                android:defaultFocusHighlightEnabled="false"
-                app:tint="@color/bottom_navigation_icon_tint" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/roster_navigation"
-                android:layout_width="@dimen/bottom_navigation_item_size"
-                android:layout_height="@dimen/bottom_navigation_item_size"
-                android:background="@android:color/transparent"
-                android:contentDescription="@string/navigation_roster"
-                android:padding="12dp"
-                android:tooltipText="@string/navigation_roster"
-                app:srcCompat="@drawable/sports_basketball_24px"
-                android:defaultFocusHighlightEnabled="false"
-                app:tint="@color/bottom_navigation_icon_tint" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/settings_navigation"
-                android:layout_width="@dimen/bottom_navigation_item_size"
-                android:layout_height="@dimen/bottom_navigation_item_size"
-                android:background="@android:color/transparent"
-                android:contentDescription="@string/navigation_settings"
-                android:padding="12dp"
-                android:tooltipText="@string/navigation_settings"
-                app:srcCompat="@drawable/settings_24px"
-                android:defaultFocusHighlightEnabled="false"
-                app:tint="@color/bottom_navigation_icon_tint" />
-            </LinearLayout>
-        </com.example.nbarandomizer.ui.components.BlurredNavigationLayout>
+            app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

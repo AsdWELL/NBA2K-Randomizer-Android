@@ -36,11 +36,11 @@ import com.example.nbarandomizer.models.IPlayerBase
 import com.example.nbarandomizer.models.PlayerDetails
 import com.example.nbarandomizer.models.SearchPlayerResult
 import com.example.nbarandomizer.ui.components.TeamCardBackgroundView
+import com.example.nbarandomizer.ui.components.GlassNavigationView
 import com.example.nbarandomizer.ui.providers.TeamAppearanceProvider
 import com.example.nbarandomizer.ui.transformations.BottomBlurTransformation
 import com.example.nbarandomizer.viewModels.PlayerDetailsViewModel
 import com.example.nbarandomizer.viewModels.SharedViewModel
-import com.google.android.material.tabs.TabLayoutMediator
 import com.google.android.material.shape.RelativeCornerSize
 import com.google.android.material.shape.ShapeAppearanceModel
 import com.google.android.material.transition.platform.MaterialContainerTransform
@@ -77,7 +77,6 @@ class PlayerDetailsFragment : Fragment() {
     private val binding get() = _binding!!
     private val sharedViewModel: SharedViewModel by activityViewModels()
     private val detailsViewModel: PlayerDetailsViewModel by viewModels()
-    private var tabMediator: TabLayoutMediator? = null
     private var enterFinished = false
     private var previousLightStatusBars: Boolean? = null
     private var fullscreenParent: ViewGroup? = null
@@ -117,6 +116,7 @@ class PlayerDetailsFragment : Fragment() {
             .isAppearanceLightStatusBars
         val toolbarHeight = header.toolbar.layoutParams.height
         val overallTopMargin = resources.getDimensionPixelSize(R.dimen.player_details_overall_top_margin)
+        val navigationBottomMargin = resources.getDimensionPixelSize(R.dimen.bottom_navigation_bottom_margin)
         ViewCompat.setOnApplyWindowInsetsListener(header.root) { root, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val parent = root.parent as? ViewGroup
@@ -137,6 +137,9 @@ class PlayerDetailsFragment : Fragment() {
             header.collapsingToolbar.minimumHeight = toolbarHeight + systemBars.top
             header.overallLayout.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = overallTopMargin + systemBars.top
+            }
+            header.detailsNavigation.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                bottomMargin = navigationBottomMargin + systemBars.bottom
             }
             insets
         }
@@ -165,6 +168,12 @@ class PlayerDetailsFragment : Fragment() {
         enterFinished = savedInstanceState != null
         configureSystemInsets()
         setMainInfo()
+        binding.detailsNavigation.setItems(listOf(
+            GlassNavigationView.Item(R.id.attributes_navigation, R.drawable.bar_chart_24px,
+                R.string.navigation_attributes, page = 0),
+            GlassNavigationView.Item(R.id.badges_navigation, R.drawable.workspace_premium_24px,
+                R.string.navigation_badges, page = 1)
+        ))
         if (!detailsViewModel.nicknameEditable) binding.nicknameLayout.gone()
         binding.nickname.setText(detailsViewModel.nicknameDraft)
         binding.nickname.doAfterTextChanged {
@@ -205,11 +214,9 @@ class PlayerDetailsFragment : Fragment() {
             if (binding.viewPager.adapter == null) {
                 binding.viewPager.offscreenPageLimit = 2
                 binding.viewPager.adapter = PlayerDetailsViewPagerAdapter(this)
-                tabMediator = TabLayoutMediator(binding.tabs, binding.viewPager) { tab, position ->
-                    tab.text = if (position == 0) "Attributes" else "Badges"
-                }.also { it.attach() }
+                binding.detailsNavigation.attachTo(binding.viewPager)
             }
-            if (enterFinished) binding.viewPager.show()
+            if (enterFinished) showContent()
         }
         detailsViewModel.error.observe(viewLifecycleOwner) { message ->
             if (message != null) {
@@ -236,6 +243,27 @@ class PlayerDetailsFragment : Fragment() {
         }
     }
 
+    internal fun configurePageInsets(page: View) {
+        val contentGap = maxOf(page.paddingBottom,
+            resources.getDimensionPixelSize(R.dimen.bottom_navigation_action_gap))
+        val reservedBottom = contentGap +
+            resources.getDimensionPixelSize(R.dimen.bottom_navigation_height) +
+            resources.getDimensionPixelSize(R.dimen.bottom_navigation_bottom_margin)
+        ViewCompat.setOnApplyWindowInsetsListener(page) { view, insets ->
+            view.updatePadding(bottom = reservedBottom +
+                insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(page)
+    }
+
+    private fun showContent() {
+        _binding?.let {
+            it.viewPager.show()
+            it.detailsNavigation.show()
+        }
+    }
+
     private fun configureTransitions() {
         val transitionName = arguments?.getString(ARG_TRANSITION_NAME)
         binding.root.transitionName = transitionName
@@ -244,7 +272,7 @@ class PlayerDetailsFragment : Fragment() {
         }
         if (source == null) {
             enterFinished = true
-            if (detailsViewModel.details.value != null) binding.viewPager.show()
+            if (detailsViewModel.details.value != null) showContent()
             return
         }
         val sourcePhoto = source.findViewById<View>(R.id.photo)
@@ -257,7 +285,7 @@ class PlayerDetailsFragment : Fragment() {
             ordering = TransitionSet.ORDERING_TOGETHER
             addTransition(createEnterTransformation(source, binding.root) {
                 enterFinished = true
-                if (detailsViewModel.details.value != null) _binding?.viewPager?.show()
+                if (detailsViewModel.details.value != null) showContent()
             }.apply {
                 isElevationShadowEnabled = false
                 fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
@@ -298,8 +326,7 @@ class PlayerDetailsFragment : Fragment() {
 
     override fun onDestroyView() {
         if (isRemoving || activity?.isFinishing == true) saveNickname()
-        tabMediator?.detach()
-        tabMediator = null
+        binding.detailsNavigation.detachFromViewPager()
         binding.viewPager.adapter = null
         ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
         fullscreenParent?.clipToPadding = parentClippedToPadding

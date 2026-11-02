@@ -1,0 +1,8 @@
+<resources>
+    <item name="tournament_navigation" type="id" />
+    <item name="randomizer_navigation" type="id" />
+    <item name="roster_navigation" type="id" />
+    <item name="settings_navigation" type="id" />
+    <item name="attributes_navigation" type="id" />
+    <item name="badges_navigation" type="id" />
+</resources>

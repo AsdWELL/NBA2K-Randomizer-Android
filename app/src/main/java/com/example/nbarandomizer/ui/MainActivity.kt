@@ -1,8 +1,6 @@
 package com.example.nbarandomizer.ui
 
 import android.animation.ObjectAnimator
-import android.content.res.ColorStateList
-import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.view.View
 import android.view.animation.LinearInterpolator
@@ -11,30 +9,25 @@ import android.widget.AutoCompleteTextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.children
-import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.ViewModelProvider
-import androidx.viewpager2.widget.ViewPager2
 import com.example.nbarandomizer.App
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.adapters.MainViewPagerAdapter
 import com.example.nbarandomizer.databinding.ActivityMainBinding
-import com.example.nbarandomizer.extensions.addNavigationIconGlow
 import com.example.nbarandomizer.extensions.gone
 import com.example.nbarandomizer.extensions.show
 import com.example.nbarandomizer.models.Epoch
 import com.example.nbarandomizer.models.Version2K
 import com.example.nbarandomizer.services.PlayersService
+import com.example.nbarandomizer.ui.components.GlassNavigationView
 import com.example.nbarandomizer.ui.roster.RosterFragment
 import com.example.nbarandomizer.ui.search.SearchFragment
 import com.example.nbarandomizer.viewModels.SharedViewModel
 import com.example.nbarandomizer.viewModels.RandomizerViewModel
 import com.example.nbarandomizer.viewModels.UiState
-import com.google.android.material.color.MaterialColors
 import java.io.File
 import java.io.FileOutputStream
 
@@ -42,41 +35,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     private lateinit var sharedViewModel: SharedViewModel
-    private var navigationPosition = 0f
-    private lateinit var randomizerGlow: Drawable
-    private lateinit var rosterGlow: Drawable
-
-    private val navigationPageCallback = object : ViewPager2.OnPageChangeCallback() {
-        override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-            updateNavigationIndicator(position + positionOffset)
-        }
-
-        override fun onPageSelected(position: Int) {
-            updateNavigation(position)
-        }
-
-        override fun onPageScrollStateChanged(state: Int) {
-            if (binding.randomizerNavigation.width == 0) return
-            if (state == ViewPager2.SCROLL_STATE_DRAGGING) {
-                binding.bottomNavigationIndicator.beginDrag(navigationIndicatorLeft(navigationPosition))
-            } else {
-                binding.bottomNavigationIndicator.animateTo(
-                    navigationIndicatorLeft(binding.viewPager.currentItem.toFloat())
-                )
-                if (state == ViewPager2.SCROLL_STATE_IDLE) {
-                    updateNavigationIndicator(binding.viewPager.currentItem.toFloat())
-                }
-            }
-        }
-    }
-
-    private val navigationActiveColor by lazy {
-        MaterialColors.getColor(binding.bottomNavigation, com.google.android.material.R.attr.colorPrimary)
-    }
-
-    private val navigationInactiveColor by lazy {
-        MaterialColors.getColor(binding.bottomNavigation, com.google.android.material.R.attr.colorOnSurfaceVariant)
-    }
 
     private val playersService: PlayersService
         get() = (applicationContext as App).playersService
@@ -213,80 +171,22 @@ class MainActivity : AppCompatActivity() {
             adapter = MainViewPagerAdapter(this@MainActivity)
         }
 
-        binding.bottomNavigation.setBlurSource(binding.viewPager)
-        binding.bottomNavigationItems.children.forEach {
-            it.isEnabled = it === binding.randomizerNavigation || it === binding.rosterNavigation
-        }
-        randomizerGlow = binding.randomizerNavigation.addNavigationIconGlow()
-        rosterGlow = binding.rosterNavigation.addNavigationIconGlow()
-        binding.bottomNavigationIndicator.onPositionChanged = ::updateNavigationColors
-        binding.randomizerNavigation.setOnClickListener { binding.viewPager.currentItem = 0 }
-        binding.rosterNavigation.setOnClickListener {
-            if (binding.viewPager.currentItem == 1) {
+        binding.bottomNavigation.setItems(listOf(
+            GlassNavigationView.Item(R.id.tournament_navigation, R.drawable.emoji_events_24px,
+                R.string.navigation_tournament),
+            GlassNavigationView.Item(R.id.randomizer_navigation, R.drawable.dices_24px,
+                R.string.navigation_randomizer, page = 0),
+            GlassNavigationView.Item(R.id.roster_navigation, R.drawable.sports_basketball_24px,
+                R.string.navigation_roster, page = 1),
+            GlassNavigationView.Item(R.id.settings_navigation, R.drawable.settings_24px,
+                R.string.navigation_settings)
+        ))
+        binding.bottomNavigation.attachTo(binding.viewPager) { page ->
+            if (page == 1) {
                 supportFragmentManager.fragments.filterIsInstance<RosterFragment>()
                     .firstOrNull()?.scrollToTop()
-            } else {
-                binding.viewPager.currentItem = 1
             }
         }
-        binding.viewPager.registerOnPageChangeCallback(navigationPageCallback)
-        updateNavigation(binding.viewPager.currentItem)
-        binding.bottomNavigation.doOnLayout {
-            binding.bottomNavigationIndicator.snapTo(
-                navigationIndicatorLeft(binding.viewPager.currentItem.toFloat())
-            )
-            updateNavigationIndicator(binding.viewPager.currentItem.toFloat())
-        }
-    }
-
-    private fun updateNavigation(position: Int) {
-        binding.randomizerNavigation.isSelected = position == 0
-        binding.rosterNavigation.isSelected = position == 1
-        if (binding.randomizerNavigation.width == 0) return
-        if (binding.viewPager.scrollState == ViewPager2.SCROLL_STATE_IDLE) {
-            binding.bottomNavigationIndicator.snapTo(navigationIndicatorLeft(position.toFloat()))
-            updateNavigationIndicator(position.toFloat())
-        } else if (binding.viewPager.scrollState == ViewPager2.SCROLL_STATE_SETTLING) {
-            binding.bottomNavigationIndicator.animateTo(navigationIndicatorLeft(position.toFloat()))
-        }
-    }
-
-    private fun navigationIndicatorLeft(position: Float): Float {
-        val start = binding.randomizerNavigation.left
-        val end = binding.rosterNavigation.left
-        return start + (end - start) * position.coerceIn(0f, 1f)
-    }
-
-    private fun updateNavigationIndicator(position: Float) {
-        navigationPosition = position.coerceIn(0f, 1f)
-        if (binding.randomizerNavigation.width == 0) return
-
-        val progress = navigationPosition
-        if (binding.viewPager.scrollState == ViewPager2.SCROLL_STATE_DRAGGING) {
-            binding.bottomNavigationIndicator.followDrag(
-                navigationIndicatorLeft(progress),
-                binding.randomizerNavigation.left.toFloat(),
-                binding.rosterNavigation.left.toFloat()
-            )
-        }
-    }
-
-    private fun calculateGlowAlpha(progress: Float): Int {
-        return (180 * (1f - progress)).toInt()
-    }
-
-    private fun updateNavigationColors(left: Float) {
-        val start = binding.randomizerNavigation.left
-        val end = binding.rosterNavigation.left
-        val progress = if (start == end) 0f else ((left - start) / (end - start)).coerceIn(0f, 1f)
-        binding.randomizerNavigation.imageTintList = ColorStateList.valueOf(
-            ColorUtils.blendARGB(navigationActiveColor, navigationInactiveColor, progress)
-        )
-        binding.rosterNavigation.imageTintList = ColorStateList.valueOf(
-            ColorUtils.blendARGB(navigationInactiveColor, navigationActiveColor, progress)
-        )
-        randomizerGlow.alpha = calculateGlowAlpha(progress)
-        rosterGlow.alpha = calculateGlowAlpha(1f - progress)
     }
 
     private fun createDownloadingAnimation(): ObjectAnimator {
@@ -370,8 +270,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        binding.bottomNavigationIndicator.onPositionChanged = null
-        binding.viewPager.unregisterOnPageChangeCallback(navigationPageCallback)
+        binding.bottomNavigation.detachFromViewPager()
         downloadingAnimator.cancel()
         if (!isChangingConfigurations) playersService.notifyProgressBar = null
 

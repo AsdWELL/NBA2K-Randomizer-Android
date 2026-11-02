@@ -255,10 +255,6 @@
             </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tabs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.viewpager2.widget.ViewPager2
@@ -267,6 +263,14 @@
         android:layout_height="match_parent"
         android:visibility="gone"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <com.example.nbarandomizer.ui.components.GlassNavigationView
+        android:id="@+id/details_navigation"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/bottom_navigation_height"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="@dimen/bottom_navigation_bottom_margin"
+        android:visibility="gone" />
 
     <ProgressBar
         android:id="@+id/progressBar"

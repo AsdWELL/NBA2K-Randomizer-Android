@@ -35,4 +35,6 @@
     <string name="navigation_randomizer">Randomizer</string>
     <string name="navigation_roster">Roster</string>
     <string name="navigation_settings">Настройки</string>
+    <string name="navigation_attributes">Attributes</string>
+    <string name="navigation_badges">Badges</string>
 </resources>

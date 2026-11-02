@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatImageButton
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/bottom_navigation_item_size"
+    android:layout_height="@dimen/bottom_navigation_item_size"
+    android:background="@android:color/transparent"
+    android:padding="12dp"
+    android:defaultFocusHighlightEnabled="false"
+    app:tint="@color/bottom_navigation_icon_tint" />

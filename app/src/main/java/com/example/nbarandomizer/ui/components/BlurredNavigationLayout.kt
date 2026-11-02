@@ -7,7 +7,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.widget.FrameLayout
 
-class BlurredNavigationLayout @JvmOverloads constructor(
+open class BlurredNavigationLayout @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0

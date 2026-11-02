@@ -25,6 +25,7 @@ class BadgesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        (requireParentFragment() as PlayerDetailsFragment).configurePageInsets(view)
         detailsViewModel.details.observe(viewLifecycleOwner) { details ->
             if (details != null) {
                 binding.badgesRecyclerView.layoutManager = LinearLayoutManager(context)
