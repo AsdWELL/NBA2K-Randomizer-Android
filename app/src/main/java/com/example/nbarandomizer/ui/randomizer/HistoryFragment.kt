@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.nbarandomizer.R
@@ -15,9 +16,13 @@ import com.example.nbarandomizer.extensions.createReturnTransformation
 import com.example.nbarandomizer.extensions.gone
 import com.example.nbarandomizer.extensions.hide
 import com.example.nbarandomizer.extensions.show
+import com.example.nbarandomizer.listeners.IPlayerDetailsListener
+import com.example.nbarandomizer.models.IPlayerBase
+import com.example.nbarandomizer.ui.playerDetails.PlayerDetailsFragment
 import com.example.nbarandomizer.viewModels.RandomizerViewModel
+import com.example.nbarandomizer.viewModels.SharedViewModel
 
-class HistoryFragment : Fragment() {
+class HistoryFragment : Fragment(), IPlayerDetailsListener {
     companion object {
         const val TAG = "history"
     }
@@ -27,6 +32,7 @@ class HistoryFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val randomizerViewModel: RandomizerViewModel by activityViewModels()
+    private val sharedViewModel: SharedViewModel by activityViewModels()
 
     private val history get() = randomizerViewModel.history
 
@@ -50,12 +56,32 @@ class HistoryFragment : Fragment() {
             return
         }
 
-        adapter = HistoryAdapter()
+        adapter = HistoryAdapter(this)
         adapter.games = history.games
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.adapter = adapter
         binding.progressBar.gone()
         binding.recyclerView.show()
+    }
+
+    override fun showPlayerDetails(player: IPlayerBase, playerCard: View) {
+        if (sharedViewModel.isDownloadingDetails()) {
+            Toast.makeText(context, "Погоди ща скачается", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (sharedViewModel.playersDetails.isEmpty()) {
+            Toast.makeText(context, "Нихуя", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val playerDetailsFragment = PlayerDetailsFragment.newInstance(
+            player, playerCard.transitionName, sharedViewModel.playersDetails[player.id]
+        )
+        requireActivity().supportFragmentManager
+            .beginTransaction()
+            .add(R.id.container, playerDetailsFragment, PlayerDetailsFragment.TAG)
+            .addToBackStack(PlayerDetailsFragment.TAG)
+            .commit()
     }
 
     override fun onCreateView(

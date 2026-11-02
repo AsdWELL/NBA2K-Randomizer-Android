@@ -7,13 +7,15 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.databinding.ItemGameBinding
+import com.example.nbarandomizer.listeners.IPlayerDetailsListener
 import com.example.nbarandomizer.models.Game
 
 class HistoryViewHolder(
     private val binding: ItemGameBinding,
-    private val sharedRecycledPool: RecyclerView.RecycledViewPool
+    private val sharedRecycledPool: RecyclerView.RecycledViewPool,
+    listener: IPlayerDetailsListener
 ) : RecyclerView.ViewHolder(binding.root) {
-    private val singleGameAdapter = PlayerRowAdapter.history()
+    private val singleGameAdapter = PlayerRowAdapter.history(listener)
 
     private val gridLayoutManager = GridLayoutManager(itemView.context, 1).apply {
         isItemPrefetchEnabled = true
@@ -47,7 +49,7 @@ class HistoryViewHolder(
     }
 }
 
-class HistoryAdapter : RecyclerView.Adapter<HistoryViewHolder>() {
+class HistoryAdapter(private val listener: IPlayerDetailsListener) : RecyclerView.Adapter<HistoryViewHolder>() {
     lateinit var games: List<Game>
 
     private val sharedPool = RecyclerView.RecycledViewPool().apply {
@@ -58,7 +60,7 @@ class HistoryAdapter : RecyclerView.Adapter<HistoryViewHolder>() {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemGameBinding.inflate(inflater, parent, false)
 
-        return HistoryViewHolder(binding, sharedPool)
+        return HistoryViewHolder(binding, sharedPool, listener)
     }
 
     override fun getItemCount(): Int {

@@ -28,7 +28,10 @@ class PlayerRowView<T : IPlayerBase> private constructor(val root: View, private
 
         fun history(parent: ViewGroup): PlayerRowView<Player> {
             val card = PlayerRowCardView(parent, PlayerRowCardView.Mode.HISTORY)
-            return PlayerRowView(card.root) { player: Player -> card.bind(player) }
+            return PlayerRowView(card.root) { player: Player ->
+                card.root.transitionName = "history_player_${player.id}"
+                card.bind(player)
+            }
         }
     }
 }
