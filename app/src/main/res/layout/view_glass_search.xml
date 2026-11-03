@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.example.nbarandomizer.ui.components.GlassCapsuleLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.NBARandomizer.GlassSearchCapsule"
     android:layout_width="match_parent"
     android:layout_height="@dimen/roster_control_height"
-    android:theme="@style/ThemeOverlay.NBARandomizer.GlassCapsule"
     android:clickable="true"
-    android:clipToOutline="true"
     android:contentDescription="@string/search_label"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
@@ -20,21 +18,15 @@
         android:orientation="horizontal"
         android:paddingHorizontal="16dp">
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:importantForAccessibility="no"
-            app:srcCompat="@drawable/search_24px"
-            app:tint="?attr/colorOnSurfaceVariant" />
+        <include layout="@layout/view_glass_search_icon" />
 
         <TextView
+            style="@style/Widget.NBARandomizer.SearchText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_weight="1"
             android:importantForAccessibility="no"
-            android:text="@string/search_label"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="16sp" />
+            android:text="@string/search_label" />
     </LinearLayout>
 </com.example.nbarandomizer.ui.components.GlassCapsuleLayout>
