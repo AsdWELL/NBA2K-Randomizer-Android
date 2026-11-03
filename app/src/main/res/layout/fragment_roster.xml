@@ -15,16 +15,29 @@
         android:layout_height="wrap_content"
         app:liftOnScroll="false">
 
-        <TextView
-            android:id="@+id/playersCountTextView"
+        <LinearLayout
+            android:id="@+id/roster_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:paddingVertical="5dp"
-            android:textAlignment="center"
-            android:textStyle="bold|italic"
-            app:layout_collapseMode="parallax"
-            app:layout_scrollFlags="scroll|snap"/>
+            android:orientation="vertical"
+            app:layout_scrollFlags="scroll|snap">
+
+            <com.example.nbarandomizer.ui.components.RosterStatusView
+                android:id="@+id/loading_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/playersCountTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:paddingVertical="5dp"
+                android:textAlignment="center"
+                android:textStyle="bold|italic" />
+        </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.recyclerview.widget.RecyclerView

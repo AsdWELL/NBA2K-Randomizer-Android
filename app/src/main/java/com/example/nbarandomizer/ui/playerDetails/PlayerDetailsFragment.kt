@@ -133,8 +133,6 @@ class PlayerDetailsFragment : Fragment() {
                 parentClippedToPadding = parent.clipToPadding
                 parent.clipToPadding = false
             }
-            // MainActivity reserves the status-bar inset on the shared container.
-            // Extend this fragment into that space without moving the other screens.
             root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = -(parent?.paddingTop ?: 0)
             }

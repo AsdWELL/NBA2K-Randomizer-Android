@@ -12,6 +12,7 @@ import com.example.nbarandomizer.R
 import com.example.nbarandomizer.adapters.HistoryAdapter
 import com.example.nbarandomizer.databinding.FragmentHistoryBinding
 import com.example.nbarandomizer.extensions.createEnterTransformation
+import com.example.nbarandomizer.extensions.applyStatusBarInset
 import com.example.nbarandomizer.extensions.createReturnTransformation
 import com.example.nbarandomizer.extensions.gone
 import com.example.nbarandomizer.extensions.hide
@@ -100,6 +101,7 @@ class HistoryFragment : Fragment(), IPlayerDetailsListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        view.applyStatusBarInset()
 
         val historyCard = requireActivity().findViewById<View>(R.id.history_card)
 

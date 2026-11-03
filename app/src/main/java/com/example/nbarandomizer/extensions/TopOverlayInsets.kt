@@ -1,6 +1,19 @@
 package com.example.nbarandomizer.extensions
 
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+
+fun View.applyStatusBarInset() {
+    val contentPaddingTop = paddingTop
+    ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+        val statusBarInset = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top
+        view.updatePadding(top = contentPaddingTop + statusBarInset)
+        insets
+    }
+    ViewCompat.requestApplyInsets(this)
+}
 
 fun View.applyTopOverlayInset(overlay: View, onInsetChanged: (Int) -> Unit) {
     val contentLocation = IntArray(2)

@@ -102,20 +102,18 @@
                     app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:id="@+id/statusTextView"
-                android:visibility="gone"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:textStyle="italic"
-                android:layout_marginTop="10dp" />
-
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/progressBar"
-                android:visibility="gone"
+            <FrameLayout
+                android:id="@+id/loading_status_container"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <com.example.nbarandomizer.ui.components.RosterStatusView
+                    android:id="@+id/loading_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+            </FrameLayout>
         </LinearLayout>
 
         <com.example.nbarandomizer.ui.components.GlassNavigationView

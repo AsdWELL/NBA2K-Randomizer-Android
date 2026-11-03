@@ -20,6 +20,7 @@ import com.example.nbarandomizer.R
 import com.example.nbarandomizer.adapters.PlayerRowAdapter
 import com.example.nbarandomizer.databinding.FragmentSearchBinding
 import com.example.nbarandomizer.extensions.createEnterTransformation
+import com.example.nbarandomizer.extensions.applyStatusBarInset
 import com.example.nbarandomizer.extensions.createReturnTransformation
 import com.example.nbarandomizer.extensions.submitOnEnter
 import com.example.nbarandomizer.listeners.IPlayerDetailsListener
@@ -43,6 +44,7 @@ class SearchFragment : Fragment(), IPlayerDetailsListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        view.applyStatusBarInset()
         binding.root.setOnClickListener {}
         binding.backBtn.setOnClickListener { parentFragmentManager.popBackStack() }
         adapter = PlayerRowAdapter.search(this)

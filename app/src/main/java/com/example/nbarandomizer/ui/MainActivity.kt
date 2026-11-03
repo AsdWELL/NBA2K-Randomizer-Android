@@ -10,14 +10,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.ViewModelProvider
+import androidx.viewpager2.widget.ViewPager2
 import com.example.nbarandomizer.App
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.adapters.MainViewPagerAdapter
 import com.example.nbarandomizer.databinding.ActivityMainBinding
-import com.example.nbarandomizer.extensions.gone
-import com.example.nbarandomizer.extensions.show
 import com.example.nbarandomizer.models.Epoch
 import com.example.nbarandomizer.models.Version2K
 import com.example.nbarandomizer.services.PlayersService
@@ -42,6 +42,12 @@ class MainActivity : AppCompatActivity() {
         createDownloadingAnimation()
     }
 
+    private val pageCallback = object : ViewPager2.OnPageChangeCallback() {
+        override fun onPageSelected(position: Int) {
+            binding.loadingStatusContainer.isVisible = position == 0
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -54,9 +60,9 @@ class MainActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
-            binding.viewPager.updateLayoutParams<ConstraintLayout.LayoutParams> {
-                topMargin = -systemBars.top
+            v.setPadding(systemBars.left, 0, systemBars.right, 0)
+            binding.rosterControls.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                topMargin = systemBars.top
             }
             binding.bottomNavigation.updateLayoutParams<ConstraintLayout.LayoutParams> {
                 bottomMargin = resources.getDimensionPixelSize(R.dimen.bottom_navigation_bottom_margin) + systemBars.bottom
@@ -82,7 +88,7 @@ class MainActivity : AppCompatActivity() {
         sharedViewModel.selectedRosterBinding.observe(this) {
             randomizerViewModel.onRosterChanged(it, sharedViewModel.rosterRevision)
         }
-        sharedViewModel.detailsProgress.observe(this) { binding.progressBar.progress = it }
+        sharedViewModel.detailsProgress.observe(this) { binding.loadingStatus.progress = it }
 
         getNicknames()
 
@@ -175,7 +181,9 @@ class MainActivity : AppCompatActivity() {
         with(binding.viewPager) {
             offscreenPageLimit = 2
             adapter = MainViewPagerAdapter(this@MainActivity)
+            registerOnPageChangeCallback(pageCallback)
         }
+        binding.loadingStatusContainer.isVisible = binding.viewPager.currentItem == 0
 
         binding.bottomNavigation.setItems(listOf(
             GlassNavigationView.Item(R.id.tournament_navigation, R.drawable.emoji_events_24px,
@@ -216,49 +224,28 @@ class MainActivity : AppCompatActivity() {
         return Version2K.valueOf("_${binding.versionSpinner.input.text}")
     }
 
-    private fun setStatusText(text: String) {
-        with(binding.statusTextView) {
-            this.text = text
-            show()
-        }
-    }
-
     private fun observeViewModelStates() {
         sharedViewModel.uiState.observe(this) {
+            binding.loadingStatus.render(it)
             when(it) {
                 is UiState.LoadingRoster -> {
                     startDownloadingAnimation()
-
-                    setStatusText("Загрузка ростера...")
-                    binding.progressBar.hide()
                 }
 
                 is UiState.SuccessRoster -> {
-                    binding.statusTextView.gone()
-
                     downloadingAnimator.end()
                 }
 
                 is UiState.LoadingDetails -> {
                     startDownloadingAnimation()
-
-                    setStatusText("Загрузка атрибутов игроков...")
-                    binding.progressBar.show()
                 }
 
                 is UiState.SuccessDetails -> {
                     downloadingAnimator.end()
-
-                    binding.progressBar.hide()
-                    binding.statusTextView.gone()
                 }
 
                 is UiState.Error -> {
-                    setStatusText(it.msg)
-
                     downloadingAnimator.end()
-
-                    binding.progressBar.hide()
                 }
 
                 else -> Unit
@@ -276,6 +263,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        binding.viewPager.unregisterOnPageChangeCallback(pageCallback)
         binding.bottomNavigation.detachFromViewPager()
         downloadingAnimator.cancel()
         if (!isChangingConfigurations) playersService.notifyProgressBar = null

@@ -96,11 +96,13 @@ class RosterFragment : Fragment(), IPlayerDetailsListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val controls = requireActivity().findViewById<View>(R.id.roster_controls)
-        val playersCount = binding.playersCountTextView
-        val countPaddingTop = playersCount.paddingTop
+        val header = binding.rosterHeader
+        val headerPaddingTop = header.paddingTop
         view.applyTopOverlayInset(controls) { inset ->
-            playersCount.updatePadding(top = countPaddingTop + inset)
+            header.updatePadding(top = headerPaddingTop + inset)
         }
+        sharedViewModel.uiState.observe(viewLifecycleOwner) { binding.loadingStatus.render(it) }
+        sharedViewModel.detailsProgress.observe(viewLifecycleOwner) { binding.loadingStatus.progress = it }
         binding.root.avoidBottomNavigationOverlap(binding.filterButton)
         binding.filterButton.setBlurSource(binding.root)
         val navigationPadding = resources.getDimensionPixelSize(R.dimen.bottom_navigation_height) +

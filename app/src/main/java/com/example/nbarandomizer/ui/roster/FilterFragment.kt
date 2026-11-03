@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.databinding.FragmentFilterBinding
 import com.example.nbarandomizer.extensions.createEnterTransformation
+import com.example.nbarandomizer.extensions.applyStatusBarInset
 import com.example.nbarandomizer.extensions.createReturnTransformation
 import com.example.nbarandomizer.extensions.hide
 import com.example.nbarandomizer.extensions.makeBlurBackground
@@ -143,6 +144,7 @@ class FilterFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        view.applyStatusBarInset()
 
         view.doOnPreDraw {
             startPostponedEnterTransition()
