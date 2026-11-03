@@ -101,7 +101,7 @@ class HistoryFragment : Fragment(), IPlayerDetailsListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.applyStatusBarInset()
+        binding.historyHeaderContent.applyStatusBarInset()
 
         val historyCard = requireActivity().findViewById<View>(R.id.history_card)
 

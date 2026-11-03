@@ -21,6 +21,7 @@
             app:layout_scrollFlags="scroll|snap|exitUntilCollapsed">
 
             <LinearLayout
+                android:id="@+id/history_header_content"
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
