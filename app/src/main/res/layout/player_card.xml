@@ -8,7 +8,7 @@
     android:clickable="true"
     android:clipChildren="false"
     android:clipToPadding="false"
-    android:foreground="?attr/selectableItemBackgroundBorderless">
+    android:foreground="@drawable/player_card_pressed_foreground">
 
     <FrameLayout
         android:id="@+id/team_background"

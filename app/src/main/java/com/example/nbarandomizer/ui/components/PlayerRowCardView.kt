@@ -49,7 +49,8 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
     }
 
     private fun configureHistory() {
-        binding.root.isClickable = false
+        binding.root.isClickable = true
+        binding.root.setRippleColorResource(R.color.player_card_ripple)
         binding.overallCardView.visibility = View.GONE
         val resources = binding.root.resources
         val margin = resources.getDimensionPixelSize(R.dimen.history_player_card_margin)
