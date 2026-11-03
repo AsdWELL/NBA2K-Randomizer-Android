@@ -5,11 +5,17 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 
-fun View.applyStatusBarInset() {
+fun View.applyStatusBarInset(insetsSource: View = this) {
     val contentPaddingTop = paddingTop
-    ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+
+    fun applyInset(insets: WindowInsetsCompat) {
         val statusBarInset = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top
-        view.updatePadding(top = contentPaddingTop + statusBarInset)
+        updatePadding(top = contentPaddingTop + statusBarInset)
+    }
+
+    ViewCompat.getRootWindowInsets(insetsSource)?.let(::applyInset)
+    ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
+        applyInset(insets)
         insets
     }
     ViewCompat.requestApplyInsets(this)

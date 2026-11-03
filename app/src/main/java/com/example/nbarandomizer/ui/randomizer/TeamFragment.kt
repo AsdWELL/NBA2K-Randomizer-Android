@@ -81,6 +81,7 @@ class TeamFragment : Fragment(), IPlayerCardListener {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentTeamBinding.inflate(inflater, container, false)
+        binding.recyclerView.applyStatusBarInset(container ?: requireActivity().window.decorView)
 
         postponeEnterTransition()
 
@@ -97,7 +98,6 @@ class TeamFragment : Fragment(), IPlayerCardListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.applyStatusBarInset()
 
         randomizerViewModel.currentTeam.observe(viewLifecycleOwner) { players ->
             adapter.submitList(players.mapIndexed { index, player -> TeamSlot(index, player) })
