@@ -65,7 +65,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingTop="?attr/actionBarSize"
-                    android:paddingBottom="@dimen/player_details_header_fade_height">
+                    android:paddingBottom="20dp">
 
                     <FrameLayout
                         android:id="@+id/photo_container"
