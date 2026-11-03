@@ -18,6 +18,7 @@ import com.example.nbarandomizer.R
 import com.example.nbarandomizer.adapters.PlayerRowAdapter
 import com.example.nbarandomizer.databinding.FragmentRosterBinding
 import com.example.nbarandomizer.extensions.applyFilterSettingsAndSort
+import com.example.nbarandomizer.extensions.applyTopOverlayInset
 import com.example.nbarandomizer.extensions.avoidBottomNavigationOverlap
 import com.example.nbarandomizer.listeners.IPlayerDetailsListener
 import com.example.nbarandomizer.models.IPlayerBase
@@ -94,6 +95,12 @@ class RosterFragment : Fragment(), IPlayerDetailsListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val controls = requireActivity().findViewById<View>(R.id.roster_controls)
+        val playersCount = binding.playersCountTextView
+        val countPaddingTop = playersCount.paddingTop
+        view.applyTopOverlayInset(controls) { inset ->
+            playersCount.updatePadding(top = countPaddingTop + inset)
+        }
         binding.root.avoidBottomNavigationOverlap(binding.filterButton)
         binding.filterButton.setBlurSource(binding.root)
         val navigationPadding = resources.getDimensionPixelSize(R.dimen.bottom_navigation_height) +

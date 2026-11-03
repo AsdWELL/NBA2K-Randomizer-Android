@@ -7,11 +7,13 @@ import android.view.ViewGroup
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.databinding.FragmentRandomizerBinding
 import com.example.nbarandomizer.extensions.avoidBottomNavigationOverlap
+import com.example.nbarandomizer.extensions.applyTopOverlayInset
 import com.example.nbarandomizer.models.Position
 import com.example.nbarandomizer.viewModels.RandomizerViewModel
 import com.example.nbarandomizer.viewModels.SharedViewModel
@@ -33,6 +35,11 @@ class RandomizerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         postponeEnterTransition()
+        val controls = requireActivity().findViewById<View>(R.id.roster_controls)
+        val contentPaddingTop = view.paddingTop
+        view.applyTopOverlayInset(controls) { inset ->
+            view.updatePadding(top = contentPaddingTop + inset)
+        }
         binding.root.avoidBottomNavigationOverlap(binding.randomizeButton)
         binding.randomizeButton.setBlurSource(binding.root)
 

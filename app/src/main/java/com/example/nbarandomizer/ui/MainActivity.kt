@@ -2,7 +2,6 @@ package com.example.nbarandomizer.ui
 
 import android.animation.ObjectAnimator
 import android.os.Bundle
-import android.view.View
 import android.view.animation.LinearInterpolator
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
@@ -56,6 +55,9 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            binding.viewPager.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                topMargin = -systemBars.top
+            }
             binding.bottomNavigation.updateLayoutParams<ConstraintLayout.LayoutParams> {
                 bottomMargin = resources.getDimensionPixelSize(R.dimen.bottom_navigation_bottom_margin) + systemBars.bottom
             }
@@ -63,6 +65,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         initializeViewPager()
+
+        binding.rosterPicker.setBlurSource(binding.viewPager)
+        binding.searchBar.root.setBlurSource(binding.viewPager)
+        binding.refreshBtn.setBlurSource(binding.viewPager)
 
         observeViewModelStates()
 
@@ -93,7 +99,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setSearchListener() {
-        binding.searchBar.setOnClickListener {
+        binding.searchBar.root.setOnClickListener {
             supportFragmentManager
                 .beginTransaction()
                 .add(R.id.container, SearchFragment(), "search")
@@ -150,11 +156,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initializeSpinners() {
-        initializeSpinner(binding.epochSpinner, Epoch.entries.map { it.toString() })
-        binding.epochSpinner.setText(sharedViewModel.epoch.toString(), false)
+        initializeSpinner(binding.epochSpinner.input, Epoch.entries.map { it.toString() })
+        binding.epochSpinner.input.setText(sharedViewModel.epoch.toString(), false)
 
-        initializeSpinner(binding.versionSpinner, Version2K.entries.map { it.toString() })
-        binding.versionSpinner.setText(sharedViewModel.version.toString(), false)
+        initializeSpinner(binding.versionSpinner.input, Version2K.entries.map { it.toString() })
+        binding.versionSpinner.input.setText(sharedViewModel.version.toString(), false)
     }
 
     private fun initializeSpinner(textView: AutoCompleteTextView, values: List<String>) {
@@ -190,7 +196,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun createDownloadingAnimation(): ObjectAnimator {
-        return ObjectAnimator.ofFloat(binding.refreshBtn, View.ROTATION, 0f, 360f).apply {
+        return ObjectAnimator.ofFloat(binding.refreshBtn, "iconRotation", 0f, 360f).apply {
             duration = 800
             repeatCount = ObjectAnimator.INFINITE
             interpolator = LinearInterpolator()
@@ -203,11 +209,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun getSelectedEpoch(): Epoch {
-        return Epoch.valueOf(binding.epochSpinner.text.toString())
+        return Epoch.valueOf(binding.epochSpinner.input.text.toString())
     }
 
     private fun getSelectedVersion(): Version2K {
-        return Version2K.valueOf("_${binding.versionSpinner.text}")
+        return Version2K.valueOf("_${binding.versionSpinner.input.text}")
     }
 
     private fun setStatusText(text: String) {

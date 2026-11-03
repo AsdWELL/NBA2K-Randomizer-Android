@@ -25,7 +25,7 @@ class GlassNavigationView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
-) : BlurredNavigationLayout(context, attrs, defStyleAttr) {
+) : GlassCapsuleLayout(context, attrs, defStyleAttr) {
     data class Item(
         @IdRes val id: Int,
         @DrawableRes val icon: Int,
@@ -64,13 +64,6 @@ class GlassNavigationView @JvmOverloads constructor(
                 if (state == ViewPager2.SCROLL_STATE_IDLE) updateIndicator(pager.currentItem.toFloat())
             }
         }
-    }
-
-    init {
-        setBackgroundResource(R.drawable.bottom_navigation_background)
-        elevation = resources.getDimension(R.dimen.bottom_navigation_elevation)
-        clipChildren = false
-        clipToPadding = false
     }
 
     fun setItems(items: List<Item>) {

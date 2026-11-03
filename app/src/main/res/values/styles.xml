@@ -1,4 +1,26 @@
 <resources>
+    <style name="Widget.NBARandomizer.GlassDropdown" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Widget.NBARandomizer.GlassActionButton" parent="">
+        <item name="tint">?attr/colorPrimary</item>
+        <item name="maxImageSize">30dp</item>
+    </style>
+
+    <style name="ThemeOverlay.NBARandomizer.GlassCapsule" parent="">
+        <item name="transitionShapeAppearance">@style/ShapeAppearance.NBARandomizer.GlassCapsule</item>
+    </style>
+
+    <style name="ShapeAppearance.NBARandomizer.GlassCapsule" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
     <style name="Widget.NBARandomizer.OutlinedActionButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minWidth">200dp</item>
         <item name="android:minHeight">52dp</item>

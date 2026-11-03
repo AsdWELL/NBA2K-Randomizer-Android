@@ -15,7 +15,7 @@ fun ImageView.addNavigationIconGlow(): Drawable {
     val offset = IntArray(2)
     val paint = Paint().apply {
         maskFilter = BlurMaskFilter(
-            resources.getDimension(R.dimen.bottom_navigation_icon_glow_radius),
+            resources.getDimension(R.dimen.glass_icon_glow_radius),
             BlurMaskFilter.Blur.NORMAL
         )
     }

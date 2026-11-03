@@ -18,13 +18,13 @@
         <TextView
             android:id="@+id/playersCountTextView"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:textSize="20sp"
             android:paddingVertical="5dp"
             android:textAlignment="center"
             android:textStyle="bold|italic"
             app:layout_collapseMode="parallax"
-            app:layout_scrollFlags="scroll|snap|enterAlways"/>
+            app:layout_scrollFlags="scroll|snap"/>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -39,6 +39,7 @@
 
     <com.example.nbarandomizer.ui.components.GlassFloatingActionButton
         android:id="@+id/filter_button"
+        style="@style/Widget.NBARandomizer.GlassActionButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
@@ -46,8 +47,6 @@
         app:layout_behavior="com.google.android.material.floatingactionbutton.FloatingActionButton$Behavior"
         app:behavior_autoHide="false"
         android:src="@drawable/filter_list_24px"
-        app:tint="?attr/colorPrimary"
-        app:maxImageSize="30dp"
         android:transitionName="filter_transition"
         android:layout_gravity="bottom|end"/>
 

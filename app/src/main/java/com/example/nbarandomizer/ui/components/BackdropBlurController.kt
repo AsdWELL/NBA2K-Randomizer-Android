@@ -58,7 +58,7 @@ internal class BackdropBlurController(private val host: View) :
 
     @RequiresApi(Build.VERSION_CODES.S)
     private fun renderer(): BlurRenderer = renderer ?: BlurRenderer(
-        host.resources.getDimension(R.dimen.bottom_navigation_blur_radius),
+        host.resources.getDimension(R.dimen.glass_surface_blur_radius),
         MaterialColors.getColor(host, android.R.attr.colorBackground)
     ).also { renderer = it }
 

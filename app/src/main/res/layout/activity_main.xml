@@ -3,6 +3,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -12,11 +14,22 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
         <LinearLayout
             android:id="@+id/roster_controls"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:layout_marginHorizontal="10dp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -25,70 +38,68 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingTop="5dp">
+                android:clipChildren="false">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/textInputLayout1"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
-                    android:layout_width="140dp"
-                    android:layout_height="wrap_content"
+                <com.example.nbarandomizer.ui.components.GlassCapsuleLayout
+                    android:id="@+id/roster_picker"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/roster_control_height"
+                    android:layout_marginEnd="8dp"
+                    android:clipToOutline="true"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:hintEnabled="false">
+                    app:layout_constraintEnd_toStartOf="@id/refreshBtn">
 
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/epochSpinner"
-                        android:inputType="none"
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/textInputLayout"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
-                    android:layout_width="140dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/textInputLayout1"
-                    android:layout_marginHorizontal="10dp"
-                    app:hintEnabled="false">
+                        <include
+                            android:id="@+id/epochSpinner"
+                            layout="@layout/view_glass_dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1" />
 
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/versionSpinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="none" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.divider.MaterialDivider
+                            android:layout_width="1dp"
+                            android:layout_height="24dp"
+                            android:alpha="0.25"
+                            app:dividerColor="?attr/colorOnSurfaceVariant" />
 
-                <ImageView
+                        <include
+                            android:id="@+id/versionSpinner"
+                            layout="@layout/view_glass_dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+                </com.example.nbarandomizer.ui.components.GlassCapsuleLayout>
+
+                <com.example.nbarandomizer.ui.components.GlassFloatingActionButton
                     android:id="@+id/refreshBtn"
-                    app:tint="?attr/colorPrimary"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="@id/textInputLayout1"
-                    app:layout_constraintStart_toEndOf="@id/textInputLayout"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:tooltipText="Проверить обновления"
+                    style="@style/Widget.NBARandomizer.GlassActionButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:contentDescription="Проверить обновления"
+                    android:tooltipText="Проверить обновления"
+                    app:fabCustomSize="@dimen/roster_control_height"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/roster_picker"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:srcCompat="@android:drawable/ic_popup_sync" />
 
-                <com.google.android.material.search.SearchBar
+                <include
                     android:id="@+id/search_bar"
-                    style="@style/Widget.Material3.SearchBar.Outlined"
-                    android:transitionName="search_transition"
+                    layout="@layout/view_glass_search"
                     android:layout_width="0dp"
-                    android:layout_height="35dp"
-                    app:layout_constraintTop_toBottomOf="@id/textInputLayout1"
-                    app:layout_constraintStart_toStartOf="@id/textInputLayout1"
-                    app:layout_constraintEnd_toEndOf="@id/refreshBtn"
-                    android:layout_marginTop="10dp"
-                    android:hint="@string/search_label"
-                    android:paddingStart="0dp"
-                    android:paddingEnd="12dp"
-                    app:defaultMarginsEnabled="false"
-                    app:navigationIcon="@drawable/search_24px"
-                    app:strokeColor="?colorSurfaceContainerHighest"
-                    app:strokeWidth="1dp" />
+                    android:layout_height="@dimen/roster_control_height"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintTop_toBottomOf="@id/roster_picker"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
@@ -106,15 +117,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
         </LinearLayout>
-
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/viewPager"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            app:layout_constraintTop_toBottomOf="@id/roster_controls"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
 
         <com.example.nbarandomizer.ui.components.GlassNavigationView
             android:id="@+id/bottom_navigation"

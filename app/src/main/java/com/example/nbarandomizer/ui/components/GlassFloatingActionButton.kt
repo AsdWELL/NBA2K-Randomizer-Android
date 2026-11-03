@@ -23,6 +23,12 @@ class GlassFloatingActionButton @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = com.google.android.material.R.attr.floatingActionButtonStyle
 ) : FloatingActionButton(context, attrs, defStyleAttr) {
+    var iconRotation = 0f
+        set(value) {
+            field = value
+            invalidate()
+        }
+
     private val backdrop = BackdropBlurController(this)
     private val circle = Path()
     private var glowEnabled = true
@@ -33,7 +39,7 @@ class GlassFloatingActionButton @JvmOverloads constructor(
         style = Paint.Style.STROKE
         strokeWidth = resources.displayMetrics.density
         color = ColorUtils.setAlphaComponent(accent, 82)
-        setShadowLayer(resources.getDimension(R.dimen.bottom_navigation_icon_glow_radius),
+        setShadowLayer(resources.getDimension(R.dimen.glass_icon_glow_radius),
             0f, 0f, ColorUtils.setAlphaComponent(accent, 135))
     }
 
@@ -43,7 +49,7 @@ class GlassFloatingActionButton @JvmOverloads constructor(
         }
         shapeAppearanceModel = shapeAppearanceModel.toBuilder()
             .setAllCornerSizes(RelativeCornerSize(0.5f)).build()
-        backgroundTintList = AppCompatResources.getColorStateList(context, R.color.bottom_navigation_background_tint)
+        backgroundTintList = AppCompatResources.getColorStateList(context, R.color.glass_surface_tint)
         setRippleColor(Color.TRANSPARENT)
         if (glowEnabled && drawable != null) iconGlow = addNavigationIconGlow()
     }
@@ -60,6 +66,13 @@ class GlassFloatingActionButton @JvmOverloads constructor(
         super.drawableStateChanged()
         iconGlow?.alpha = if (isPressed && isEnabled) 180 else 0
         invalidate()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        val saveCount = canvas.save()
+        canvas.rotate(iconRotation, width / 2f, height / 2f)
+        super.onDraw(canvas)
+        canvas.restoreToCount(saveCount)
     }
 
     override fun draw(canvas: Canvas) {

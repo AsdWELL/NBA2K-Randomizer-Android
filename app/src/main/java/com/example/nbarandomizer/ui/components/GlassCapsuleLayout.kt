@@ -6,14 +6,22 @@ import android.graphics.Path
 import android.util.AttributeSet
 import android.view.View
 import android.widget.FrameLayout
+import com.example.nbarandomizer.R
 
-open class BlurredNavigationLayout @JvmOverloads constructor(
+open class GlassCapsuleLayout @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : FrameLayout(context, attrs, defStyleAttr) {
     private val backdrop = BackdropBlurController(this)
     private val backdropClip = Path()
+
+    init {
+        setBackgroundResource(R.drawable.glass_capsule_background)
+        elevation = resources.getDimension(R.dimen.glass_surface_elevation)
+        clipChildren = false
+        clipToPadding = false
+    }
 
     fun setBlurSource(source: View) = backdrop.setSource(source)
 

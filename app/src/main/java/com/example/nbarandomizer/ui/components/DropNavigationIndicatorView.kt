@@ -45,7 +45,7 @@ class DropNavigationIndicatorView @JvmOverloads constructor(
         style = Paint.Style.STROKE
         strokeWidth = resources.displayMetrics.density
         color = ColorUtils.setAlphaComponent(accent, (110 * highlightOpacity).toInt())
-        setShadowLayer(resources.getDimension(R.dimen.bottom_navigation_icon_glow_radius),
+        setShadowLayer(resources.getDimension(R.dimen.glass_icon_glow_radius),
             0f, 0f, ColorUtils.setAlphaComponent(accent, (180 * highlightOpacity).toInt()))
     }
     private val path = Path()
