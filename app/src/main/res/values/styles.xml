@@ -1,4 +1,16 @@
 <resources>
+    <style name="Widget.NBARandomizer.GlassCard" parent="">
+        <item name="cardBackgroundColor">@color/glass_surface_tint</item>
+        <item name="cardElevation">@dimen/glass_surface_elevation</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.NBARandomizer.FilterGlassCard" parent="Widget.NBARandomizer.GlassCard">
+        <item name="cardBackgroundColor">@color/filter_glass_surface_tint</item>
+        <item name="strokeColor">@color/filter_glass_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
     <style name="Widget.NBARandomizer.GlassSearchCapsule" parent="">
         <item name="android:theme">@style/ThemeOverlay.NBARandomizer.GlassCapsule</item>
         <item name="android:clipToOutline">true</item>

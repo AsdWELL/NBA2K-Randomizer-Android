@@ -1,5 +1,6 @@
 package com.example.nbarandomizer.ui.roster
 
+import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,6 +8,7 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
+import androidx.core.animation.doOnEnd
 import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -35,22 +37,28 @@ class FilterFragment : Fragment() {
     private val binding get() = _binding!!
 
     private var _sortAscending = false
+    private var sortDirectionAnimator: ObjectAnimator? = null
 
     private lateinit var sharedViewModel: SharedViewModel
     private val filterViewModel: FilterViewModel by viewModels()
 
     private fun animateAndChangeSortDirection() {
+        sortDirectionAnimator?.end()
         _sortAscending = !_sortAscending
 
         with(binding.sortDirectionView) {
             isClickable = false
 
-            animate()
-                .rotationBy(180f)
-                .setDuration(300)
-                .setInterpolator(AccelerateDecelerateInterpolator())
-                .withEndAction { isClickable = true }
-                .start()
+            sortDirectionAnimator = ObjectAnimator.ofFloat(this, "iconRotation", iconRotation,
+                iconRotation + 180f).apply {
+                duration = 300
+                interpolator = AccelerateDecelerateInterpolator()
+                doOnEnd {
+                    isClickable = true
+                    sortDirectionAnimator = null
+                }
+                start()
+            }
         }
     }
 
@@ -73,32 +81,33 @@ class FilterFragment : Fragment() {
             setText(settings.name)
         }
 
-        with(binding.filterPositionView) {
+        with(binding.filterPositionView.input) {
             initializeSpinner(this, Position.entries.map { it.toString() })
             setText(settings.position, false)
         }
 
-        with(binding.filterTeamView) {
+        with(binding.filterTeamView.input) {
             initializeSpinner(this, sharedViewModel.selectedRoster.map { it.team }.distinct().sorted())
             setText(settings.team, false)
         }
 
-        with(binding.sortingView) {
+        with(binding.sortingView.input) {
             initializeSpinner(this, SortingAttrs.entries.map { it.title }, false)
             setText(settings.sortingAttr, false)
         }
 
         with(binding.sortDirectionView) {
             if (settings.sortAscending)
-                this.rotation = 90f
+                iconRotation = 90f
             else
-                this.rotation = -90f
+                iconRotation = -90f
 
             _sortAscending = settings.sortAscending
         }
     }
 
     private fun setOnClickListeners() {
+        binding.backBtn.setOnClickListener { requireActivity().onBackPressedDispatcher.onBackPressed() }
         binding.sortDirectionView.setOnClickListener {
             animateAndChangeSortDirection()
         }
@@ -106,9 +115,9 @@ class FilterFragment : Fragment() {
         binding.resetBtn.setOnClickListener {
             with(binding) {
                 filterNameView.text?.clear()
-                filterPositionView.setText(FilterSettings.FILTER_NONE_VALUE, false)
-                filterTeamView.setText(FilterSettings.FILTER_NONE_VALUE, false)
-                sortingView.setText(SortingAttrs.Overall.title, false)
+                filterPositionView.input.setText(FilterSettings.FILTER_NONE_VALUE, false)
+                filterTeamView.input.setText(FilterSettings.FILTER_NONE_VALUE, false)
+                sortingView.input.setText(SortingAttrs.Overall.title, false)
 
                 if (_sortAscending)
                     animateAndChangeSortDirection()
@@ -145,6 +154,7 @@ class FilterFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         view.applyStatusBarInset()
+        binding.filterContainer.setBlurSource(requireActivity().findViewById(R.id.viewPager))
 
         view.doOnPreDraw {
             startPostponedEnterTransition()
@@ -167,16 +177,16 @@ class FilterFragment : Fragment() {
     private fun saveDraft() {
         filterViewModel.draft = FilterSettings(
             name = binding.filterNameView.text.toString(),
-            team = binding.filterTeamView.text.toString(),
-            position = binding.filterPositionView.text.toString(),
-            sortingAttr = binding.sortingView.text.toString(),
+            team = binding.filterTeamView.input.text.toString(),
+            position = binding.filterPositionView.input.text.toString(),
+            sortingAttr = binding.sortingView.input.text.toString(),
             sortAscending = _sortAscending
         )
     }
 
     override fun onDestroyView() {
         saveDraft()
-        binding.sortDirectionView.animate().cancel()
+        sortDirectionAnimator?.cancel()
         super.onDestroyView()
         _binding = null
     }
