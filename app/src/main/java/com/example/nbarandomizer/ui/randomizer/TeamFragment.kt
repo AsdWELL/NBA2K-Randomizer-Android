@@ -15,6 +15,8 @@ import com.example.nbarandomizer.adapters.TeamAdapter
 import com.example.nbarandomizer.databinding.FragmentTeamBinding
 import com.example.nbarandomizer.extensions.createEnterTransformation
 import com.example.nbarandomizer.extensions.applyStatusBarInset
+import com.example.nbarandomizer.extensions.applyStatusBarBlurHeight
+import com.example.nbarandomizer.extensions.bindToScrollingContent
 import com.example.nbarandomizer.extensions.createReturnTransformation
 import com.example.nbarandomizer.extensions.hide
 import com.example.nbarandomizer.extensions.makeBlurBackground
@@ -98,6 +100,10 @@ class TeamFragment : Fragment(), IPlayerCardListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.headerBlur.root.apply {
+            applyStatusBarBlurHeight()
+            bindToScrollingContent(binding.recyclerView, binding.teamContainer)
+        }
 
         randomizerViewModel.currentTeam.observe(viewLifecycleOwner) { players ->
             adapter.submitList(players.mapIndexed { index, player -> TeamSlot(index, player) })

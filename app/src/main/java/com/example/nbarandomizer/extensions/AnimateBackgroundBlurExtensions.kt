@@ -13,7 +13,7 @@ import com.example.nbarandomizer.R
 
 fun Fragment.makeBlurBackground() {
     val startBlurRadius = 1f
-    val endBlurRadius = 25f
+    val endBlurRadius = resources.getDimension(R.dimen.screen_backdrop_blur_radius)
     val blurDuration = 350L
     val backgroundView = requireActivity().findViewById<View>(R.id.blur_container)
 

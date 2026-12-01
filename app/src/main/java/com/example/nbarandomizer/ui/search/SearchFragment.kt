@@ -30,6 +30,7 @@ import com.example.nbarandomizer.databinding.FragmentSearchBinding
 import com.example.nbarandomizer.extensions.createEnterTransformation
 import com.example.nbarandomizer.extensions.applyStatusBarInset
 import com.example.nbarandomizer.extensions.applyTopOverlayInset
+import com.example.nbarandomizer.extensions.bindToScrollingContent
 import com.example.nbarandomizer.extensions.createReturnTransformation
 import com.example.nbarandomizer.extensions.submitOnEnter
 import com.example.nbarandomizer.listeners.IPlayerDetailsListener
@@ -65,6 +66,7 @@ class SearchFragment : Fragment(), IPlayerDetailsListener {
         adapter.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.adapter = adapter
+        binding.headerBlur.root.bindToScrollingContent(binding.recyclerView, binding.resultsContainer)
 
         val service = (requireActivity().application as App).playersService
         binding.searchView.setText(searchViewModel.query)
@@ -119,6 +121,9 @@ class SearchFragment : Fragment(), IPlayerDetailsListener {
         recyclerView.applyTopOverlayInset(binding.searchToolbar) { inset ->
             val contentTop = contentPaddingTop + inset
             recyclerView.updatePadding(top = contentTop)
+            binding.headerBlur.root.updateLayoutParams<ViewGroup.LayoutParams> {
+                height = inset
+            }
             progressBar.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = contentTop + progressTopMargin
             }
@@ -138,6 +143,7 @@ class SearchFragment : Fragment(), IPlayerDetailsListener {
         addTarget(binding.searchBackground)
         addTarget(binding.backBtn)
         addTarget(binding.resultsContainer)
+        addTarget(binding.headerBlur.root)
     }
 
     private fun showKeyboard() {

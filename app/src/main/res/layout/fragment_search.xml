@@ -37,6 +37,10 @@
             android:visibility="gone" />
     </FrameLayout>
 
+    <include
+        android:id="@+id/header_blur"
+        layout="@layout/view_fading_header_blur" />
+
     <FrameLayout
         android:id="@+id/search_content"
         android:layout_width="match_parent"

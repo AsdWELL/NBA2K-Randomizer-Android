@@ -10,6 +10,7 @@
     tools:context=".ui.randomizer.HistoryFragment">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/history_app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -178,4 +179,7 @@
         android:nestedScrollingEnabled="true"
         style="@android:style/Widget.Material.ScrollView"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+    <include
+        android:id="@+id/header_blur"
+        layout="@layout/view_fading_header_blur" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

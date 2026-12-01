@@ -20,7 +20,8 @@ class FadingBackdropView @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
-    private val backdrop = BackdropBlurController(this)
+    private val backdrop = BackdropBlurController(this,
+        resources.getDimension(R.dimen.screen_backdrop_blur_radius))
     private val surfaceColor = MaterialColors.getColor(this, android.R.attr.colorBackground)
     private val tintPaint = Paint().apply {
         color = ColorUtils.setAlphaComponent(surfaceColor, 64)
@@ -28,12 +29,12 @@ class FadingBackdropView @JvmOverloads constructor(
     private val maskPaint = Paint().apply { blendMode = BlendMode.DST_IN }
     private val fallbackPaint = Paint()
 
-    fun setBlurSource(source: View?) = backdrop.setSource(source)
+    fun setBlurSource(source: View?, excludeHost: Boolean = false) = backdrop.setSource(source, excludeHost)
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         if (h == 0) return
-        val fadeHeight = min(h.toFloat(), resources.getDimension(R.dimen.roster_header_blur_fade_height))
+        val fadeHeight = min(h.toFloat(), resources.getDimension(R.dimen.header_blur_fade_height))
         val fadeStart = h - fadeHeight
         maskPaint.shader = LinearGradient(0f, fadeStart, 0f, h.toFloat(),
             Color.WHITE, Color.TRANSPARENT, Shader.TileMode.CLAMP)

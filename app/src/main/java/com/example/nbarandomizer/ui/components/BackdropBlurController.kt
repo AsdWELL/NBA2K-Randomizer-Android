@@ -13,7 +13,10 @@ import com.example.nbarandomizer.R
 import com.google.android.material.color.MaterialColors
 import kotlin.math.ceil
 
-internal class BackdropBlurController(private val host: View) :
+internal class BackdropBlurController(
+    private val host: View,
+    private val blurRadius: Float = host.resources.getDimension(R.dimen.glass_surface_blur_radius)
+) :
     View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
     private var source: View? = null
     private var excludeHost = false
@@ -58,7 +61,7 @@ internal class BackdropBlurController(private val host: View) :
 
     @RequiresApi(Build.VERSION_CODES.S)
     private fun renderer(): BlurRenderer = renderer ?: BlurRenderer(
-        host.resources.getDimension(R.dimen.glass_surface_blur_radius),
+        blurRadius,
         MaterialColors.getColor(host, android.R.attr.colorBackground)
     ).also { renderer = it }
 
