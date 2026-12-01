@@ -32,7 +32,6 @@
     <dimen name="glass_control_height">56dp</dimen>
     <dimen name="roster_control_height">48dp</dimen>
     <dimen name="dropdown_menu_min_width">192dp</dimen>
-    <dimen name="dropdown_menu_corner_radius">16dp</dimen>
     <dimen name="dropdown_menu_screen_margin">12dp</dimen>
     <dimen name="dropdown_menu_list_padding">8dp</dimen>
     <dimen name="bottom_navigation_bottom_margin">20dp</dimen>

@@ -113,6 +113,7 @@ internal class GlassDropdownPopup(
                 return@doOnPreDraw
             }
             anchor.jumpDrawablesToCurrentState()
+            binding.menuContainer.radius = sourceBounds.height() / 2f
             if (binding.menuHeader.titleLabel.isVisible) {
                 labelTransition = DropdownLabelTransition.create(anchor.menuLabelView,
                     binding.menuHeader.titleLabel, binding.root)
@@ -218,8 +219,6 @@ internal class GlassDropdownPopup(
             leftMargin = interpolate(sourceBounds.left, menuBounds.left).roundToInt()
             topMargin = interpolate(sourceBounds.top, menuBounds.top).roundToInt()
         }
-        binding.menuContainer.radius = interpolate(sourceBounds.height() / 2f,
-            anchor.resources.getDimension(R.dimen.dropdown_menu_corner_radius))
         binding.optionsList.alpha = ((value - 0.15f) / 0.5f).coerceIn(0f, 1f)
         binding.menuHeader.dropdownArrow.rotation = value * 180f
         renderTitleProgress(value)
