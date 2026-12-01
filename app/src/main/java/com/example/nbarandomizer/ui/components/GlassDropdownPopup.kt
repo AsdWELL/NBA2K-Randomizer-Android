@@ -3,6 +3,7 @@ package com.example.nbarandomizer.ui.components
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.RectF
@@ -15,6 +16,7 @@ import android.view.WindowManager
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.PopupWindow
+import androidx.annotation.ColorInt
 import androidx.core.view.doOnLayout
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
@@ -35,6 +37,7 @@ internal class GlassDropdownPopup(
     private val onClosed: () -> Unit
 ) : PopupWindow(anchor.context) {
     private val binding = PopupGlassDropdownBinding.inflate(LayoutInflater.from(anchor.context))
+    private val defaultBackgroundColor = binding.menuContainer.cardBackgroundColor
     private val sourceBounds = RectF()
     private val menuBounds = RectF()
     private var animator: ValueAnimator? = null
@@ -56,6 +59,7 @@ internal class GlassDropdownPopup(
         binding.menuContainer.setOnClickListener {}
         binding.menuHeader.root.setOnClickListener { dismiss() }
         binding.menuContainer.setBlurSource(blurSource)
+        updateBackgroundColor(anchor.menuBackgroundColor)
         binding.optionsList.isVerticalScrollBarEnabled = false
         binding.optionsList.adapter = ArrayAdapter(anchor.context, R.layout.item_glass_dropdown_option, items)
         binding.optionsList.setOnItemClickListener { _, _, position, _ ->
@@ -74,6 +78,11 @@ internal class GlassDropdownPopup(
             onClosed()
             selected?.let(onSelected)
         }
+    }
+
+    fun updateBackgroundColor(@ColorInt color: Int?) {
+        binding.menuContainer.setCardBackgroundColor(color?.let { ColorStateList.valueOf(it) }
+            ?: defaultBackgroundColor)
     }
 
     fun updateSelection(value: String) {

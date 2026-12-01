@@ -102,7 +102,7 @@
 
                 <include
                     android:id="@+id/filter_team_view"
-                    layout="@layout/view_filter_dropdown" />
+                    layout="@layout/view_glass_dropdown" />
             </com.example.nbarandomizer.ui.components.GlassCapsuleLayout>
 
             <TextView
@@ -122,7 +122,7 @@
 
                 <include
                     android:id="@+id/filter_position_view"
-                    layout="@layout/view_filter_dropdown" />
+                    layout="@layout/view_glass_dropdown" />
             </com.example.nbarandomizer.ui.components.GlassCapsuleLayout>
 
             <TextView
@@ -153,7 +153,7 @@
 
                     <include
                         android:id="@+id/sorting_view"
-                        layout="@layout/view_filter_dropdown" />
+                        layout="@layout/view_glass_dropdown" />
                 </com.example.nbarandomizer.ui.components.GlassCapsuleLayout>
 
                 <com.example.nbarandomizer.ui.components.GlassFloatingActionButton

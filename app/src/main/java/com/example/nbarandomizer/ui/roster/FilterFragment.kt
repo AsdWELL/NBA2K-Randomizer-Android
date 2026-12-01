@@ -6,8 +6,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
-import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
+import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.animation.doOnEnd
 import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
@@ -24,8 +25,10 @@ import com.example.nbarandomizer.extensions.show
 import com.example.nbarandomizer.models.FilterSettings
 import com.example.nbarandomizer.models.Position
 import com.example.nbarandomizer.models.SortingAttrs
+import com.example.nbarandomizer.ui.components.GlassDropdownView
 import com.example.nbarandomizer.viewModels.SharedViewModel
 import com.example.nbarandomizer.viewModels.FilterViewModel
+import com.google.android.material.elevation.ElevationOverlayProvider
 
 class FilterFragment : Fragment() {
     companion object {
@@ -62,15 +65,16 @@ class FilterFragment : Fragment() {
         }
     }
 
-    private fun initializeSpinner(textView: AutoCompleteTextView, values: List<String>, addNoneValue: Boolean = true) {
-        val adapter = ArrayAdapter(requireContext(),
-            com.google.android.material.R.layout.support_simple_spinner_dropdown_item,
-            if (addNoneValue)
-                listOf(FilterSettings.FILTER_NONE_VALUE) + values
-            else
-                values)
-
-        textView.setAdapter(adapter)
+    private fun initializeDropdown(
+        dropdown: GlassDropdownView,
+        values: List<String>,
+        selectedValue: String,
+        @StringRes title: Int,
+        addNoneValue: Boolean = true
+    ) {
+        dropdown.setItems(if (addNoneValue) listOf(FilterSettings.FILTER_NONE_VALUE) + values else values)
+        dropdown.selectedValue = selectedValue
+        dropdown.menuTitle = getString(title)
     }
 
     private fun initializeFilters() {
@@ -81,20 +85,14 @@ class FilterFragment : Fragment() {
             setText(settings.name)
         }
 
-        with(binding.filterPositionView.input) {
-            initializeSpinner(this, Position.entries.map { it.toString() })
-            setText(settings.position, false)
-        }
+        initializeDropdown(binding.filterPositionView.root, Position.entries.map { it.toString() },
+            settings.position, R.string.position_label)
 
-        with(binding.filterTeamView.input) {
-            initializeSpinner(this, sharedViewModel.selectedRoster.map { it.team }.distinct().sorted())
-            setText(settings.team, false)
-        }
+        initializeDropdown(binding.filterTeamView.root,
+            sharedViewModel.selectedRoster.map { it.team }.distinct().sorted(), settings.team, R.string.team_label)
 
-        with(binding.sortingView.input) {
-            initializeSpinner(this, SortingAttrs.entries.map { it.title }, false)
-            setText(settings.sortingAttr, false)
-        }
+        initializeDropdown(binding.sortingView.root, SortingAttrs.entries.map { it.title },
+            settings.sortingAttr, R.string.sorting_label, addNoneValue = false)
 
         with(binding.sortDirectionView) {
             if (settings.sortAscending)
@@ -115,9 +113,9 @@ class FilterFragment : Fragment() {
         binding.resetBtn.setOnClickListener {
             with(binding) {
                 filterNameView.text?.clear()
-                filterPositionView.input.setText(FilterSettings.FILTER_NONE_VALUE, false)
-                filterTeamView.input.setText(FilterSettings.FILTER_NONE_VALUE, false)
-                sortingView.input.setText(SortingAttrs.Overall.title, false)
+                filterPositionView.root.selectedValue = FilterSettings.FILTER_NONE_VALUE
+                filterTeamView.root.selectedValue = FilterSettings.FILTER_NONE_VALUE
+                sortingView.root.selectedValue = SortingAttrs.Overall.title
 
                 if (_sortAscending)
                     animateAndChangeSortDirection()
@@ -154,7 +152,18 @@ class FilterFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         view.applyStatusBarInset()
-        binding.filterContainer.setBlurSource(requireActivity().findViewById(R.id.viewPager))
+        val blurSource = requireActivity().findViewById<View>(R.id.viewPager)
+        binding.filterContainer.setBlurSource(blurSource)
+        val panelColor = ElevationOverlayProvider(requireContext()).compositeOverlayIfNeeded(
+            binding.filterContainer.cardBackgroundColor.defaultColor,
+            binding.filterContainer.cardElevation, binding.filterContainer)
+        val menuColor = ColorUtils.compositeColors(
+            ContextCompat.getColor(requireContext(), R.color.glass_surface_tint), panelColor)
+        listOf(binding.filterTeamView.root, binding.filterPositionView.root, binding.sortingView.root)
+            .forEach { dropdown ->
+                dropdown.setBlurSource(blurSource)
+                dropdown.menuBackgroundColor = menuColor
+            }
 
         view.doOnPreDraw {
             startPostponedEnterTransition()
@@ -177,9 +186,9 @@ class FilterFragment : Fragment() {
     private fun saveDraft() {
         filterViewModel.draft = FilterSettings(
             name = binding.filterNameView.text.toString(),
-            team = binding.filterTeamView.input.text.toString(),
-            position = binding.filterPositionView.input.text.toString(),
-            sortingAttr = binding.sortingView.input.text.toString(),
+            team = binding.filterTeamView.root.selectedValue,
+            position = binding.filterPositionView.root.selectedValue,
+            sortingAttr = binding.sortingView.root.selectedValue,
             sortAscending = _sortAscending
         )
     }

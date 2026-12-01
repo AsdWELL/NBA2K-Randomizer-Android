@@ -22,6 +22,12 @@ class GlassDropdownView @JvmOverloads constructor(
 
     var onItemSelected: ((String) -> Unit)? = null
 
+    var menuBackgroundColor: Int? = null
+        set(value) {
+            field = value
+            menu?.updateBackgroundColor(value)
+        }
+
     var menuTitle: CharSequence? = null
         set(value) {
             field = value
