@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <com.example.nbarandomizer.ui.components.GlassCardView
+        android:id="@+id/menu_container"
+        style="@style/Widget.NBARandomizer.GlassCard"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="invisible"
+        app:cardPreventCornerOverlap="false"
+        app:cardUseCompatPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/menu_header"
+                layout="@layout/view_glass_dropdown_field"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/roster_control_height" />
+
+            <ListView
+                android:id="@+id/options_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:choiceMode="singleChoice"
+                android:divider="@null"
+                android:paddingVertical="@dimen/dropdown_menu_list_padding" />
+        </LinearLayout>
+    </com.example.nbarandomizer.ui.components.GlassCardView>
+</FrameLayout>

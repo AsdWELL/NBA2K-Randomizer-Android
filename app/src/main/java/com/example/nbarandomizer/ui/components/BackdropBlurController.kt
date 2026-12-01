@@ -72,8 +72,8 @@ internal class BackdropBlurController(
         // while the source is on screen, rather than waiting for the control to become visible.
         if (!host.isHardwareAccelerated || !source.isShown ||
             host.width == 0 || host.height == 0 || !source.getGlobalVisibleRect(visibleBounds)) return
-        source.getLocationInWindow(sourceLocation)
-        host.getLocationInWindow(hostLocation)
+        source.getLocationOnScreen(sourceLocation)
+        host.getLocationOnScreen(hostLocation)
         // Update the referenced node in this frame without scheduling another redraw.
         renderer().record(source, host.width, host.height,
             hostLocation[0] - sourceLocation[0], hostLocation[1] - sourceLocation[1],

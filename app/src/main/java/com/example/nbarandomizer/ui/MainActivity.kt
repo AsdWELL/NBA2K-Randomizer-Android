@@ -3,8 +3,6 @@ package com.example.nbarandomizer.ui
 import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.view.animation.LinearInterpolator
-import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -22,6 +20,7 @@ import com.example.nbarandomizer.models.Epoch
 import com.example.nbarandomizer.models.Version2K
 import com.example.nbarandomizer.services.PlayersService
 import com.example.nbarandomizer.ui.components.GlassNavigationView
+import com.example.nbarandomizer.ui.components.GlassDropdownView
 import com.example.nbarandomizer.ui.roster.RosterFragment
 import com.example.nbarandomizer.ui.search.SearchFragment
 import com.example.nbarandomizer.viewModels.SharedViewModel
@@ -81,6 +80,8 @@ class MainActivity : AppCompatActivity() {
         binding.rosterPicker.setBlurSource(binding.viewPager)
         binding.searchBar.root.setBlurSource(binding.viewPager)
         binding.refreshBtn.setBlurSource(binding.viewPager)
+        binding.epochSpinner.root.setBlurSource(binding.viewPager)
+        binding.versionSpinner.root.setBlurSource(binding.viewPager)
 
         observeViewModelStates()
 
@@ -168,19 +169,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initializeSpinners() {
-        initializeSpinner(binding.epochSpinner.input, Epoch.entries.map { it.toString() })
-        binding.epochSpinner.input.setText(sharedViewModel.epoch.toString(), false)
+        initializeSpinner(binding.epochSpinner.root, Epoch.entries.map { it.toString() })
+        binding.epochSpinner.root.selectedValue = sharedViewModel.epoch.toString()
 
-        initializeSpinner(binding.versionSpinner.input, Version2K.entries.map { it.toString() })
-        binding.versionSpinner.input.setText(sharedViewModel.version.toString(), false)
+        initializeSpinner(binding.versionSpinner.root, Version2K.entries.map { it.toString() })
+        binding.versionSpinner.root.selectedValue = sharedViewModel.version.toString()
     }
 
-    private fun initializeSpinner(textView: AutoCompleteTextView, values: List<String>) {
-        val adapter = ArrayAdapter(this, com.google.android.material.R.layout.support_simple_spinner_dropdown_item, values)
-
-        textView.setAdapter(adapter)
-
-        textView.setOnItemClickListener { _, _, _, _ -> getRoster() }
+    private fun initializeSpinner(dropdown: GlassDropdownView, values: List<String>) {
+        dropdown.setItems(values)
+        dropdown.onItemSelected = { getRoster() }
     }
 
     private fun initializeViewPager() {
@@ -233,11 +231,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun getSelectedEpoch(): Epoch {
-        return Epoch.valueOf(binding.epochSpinner.input.text.toString())
+        return Epoch.valueOf(binding.epochSpinner.root.selectedValue)
     }
 
     private fun getSelectedVersion(): Version2K {
-        return Version2K.valueOf("_${binding.versionSpinner.input.text}")
+        return Version2K.valueOf("_${binding.versionSpinner.root.selectedValue}")
     }
 
     private fun observeViewModelStates() {

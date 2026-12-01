@@ -21,14 +21,6 @@
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="Widget.NBARandomizer.GlassDropdown" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu">
-        <item name="boxBackgroundColor">@android:color/transparent</item>
-        <item name="boxStrokeWidth">0dp</item>
-        <item name="boxStrokeWidthFocused">0dp</item>
-        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
-        <item name="hintEnabled">false</item>
-    </style>
-
     <style name="Widget.NBARandomizer.GlassActionButton" parent="">
         <item name="tint">?attr/colorPrimary</item>
         <item name="maxImageSize">30dp</item>

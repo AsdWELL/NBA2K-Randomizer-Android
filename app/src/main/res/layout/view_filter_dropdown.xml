@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.textfield.TextInputLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/Widget.NBARandomizer.GlassDropdown"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:minWidth="0dp">
+    android:minWidth="0dp"
+    app:boxBackgroundColor="@android:color/transparent"
+    app:boxStrokeWidth="0dp"
+    app:boxStrokeWidthFocused="0dp"
+    app:endIconTint="?attr/colorOnSurfaceVariant"
+    app:hintEnabled="false">
 
     <com.google.android.material.textfield.MaterialAutoCompleteTextView
         android:id="@+id/input"
