@@ -33,6 +33,12 @@ class FadingBackdropView @JvmOverloads constructor(
 
     fun setBlurSource(source: View?, excludeHost: Boolean = false) = backdrop.setSource(source, excludeHost)
 
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        // A decorative overlay must not expand a wrap_content parent beyond its content.
+        setMeasuredDimension(resolveSize(suggestedMinimumWidth, widthMeasureSpec),
+            resolveSize(suggestedMinimumHeight, heightMeasureSpec))
+    }
+
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         if (h == 0) return
