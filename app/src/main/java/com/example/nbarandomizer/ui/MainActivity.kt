@@ -26,6 +26,7 @@ import com.example.nbarandomizer.ui.roster.RosterFragment
 import com.example.nbarandomizer.ui.search.SearchFragment
 import com.example.nbarandomizer.viewModels.SharedViewModel
 import com.example.nbarandomizer.viewModels.RandomizerViewModel
+import com.example.nbarandomizer.viewModels.RosterStatusHost
 import com.example.nbarandomizer.viewModels.UiState
 import java.io.File
 import java.io.FileOutputStream
@@ -241,7 +242,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun observeViewModelStates() {
         sharedViewModel.uiState.observe(this) {
-            binding.loadingStatus.render(it)
+            binding.loadingStatus.render(it, RosterStatusHost.Randomizer)
             when(it) {
                 is UiState.LoadingRoster -> {
                     startDownloadingAnimation()
@@ -270,12 +271,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun downloadRoster() {
         if (sharedViewModel.version == Version2K.latest())
-            sharedViewModel.downloadRosterAndDetails(playersService, getSelectedEpoch())
+            sharedViewModel.downloadRosterAndDetails(playersService, getSelectedEpoch(), getRosterStatusHost())
     }
 
     private fun getRoster() {
-        sharedViewModel.getRosterAndDetails(playersService, getSelectedEpoch(), getSelectedVersion())
+        sharedViewModel.getRosterAndDetails(playersService, getSelectedEpoch(), getSelectedVersion(), getRosterStatusHost())
     }
+
+    private fun getRosterStatusHost(): RosterStatusHost =
+        if (binding.viewPager.currentItem == 1) RosterStatusHost.Roster else RosterStatusHost.Randomizer
 
     override fun onDestroy() {
         binding.viewPager.unregisterOnPageChangeCallback(pageCallback)

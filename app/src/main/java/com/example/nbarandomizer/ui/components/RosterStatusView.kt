@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.widget.LinearLayout
 import androidx.core.view.isVisible
 import com.example.nbarandomizer.databinding.ViewRosterStatusBinding
+import com.example.nbarandomizer.viewModels.RosterStatusHost
 import com.example.nbarandomizer.viewModels.UiState
 
 class RosterStatusView @JvmOverloads constructor(
@@ -23,11 +24,11 @@ class RosterStatusView @JvmOverloads constructor(
         orientation = VERTICAL
     }
 
-    fun render(state: UiState) {
+    fun render(state: UiState, host: RosterStatusHost) {
         val message = when (state) {
             is UiState.LoadingRoster -> "Загрузка ростера..."
             is UiState.LoadingDetails -> "Загрузка атрибутов игроков..."
-            is UiState.Error -> state.msg
+            is UiState.Error -> state.msg.takeIf { state.host == host }
             else -> null
         }
         binding.statusTextView.text = message.orEmpty()

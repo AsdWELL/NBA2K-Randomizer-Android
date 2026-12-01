@@ -26,6 +26,7 @@ import com.example.nbarandomizer.models.Player
 import com.example.nbarandomizer.models.FilterSettings
 import com.example.nbarandomizer.ui.playerDetails.PlayerDetailsFragment
 import com.example.nbarandomizer.viewModels.SharedViewModel
+import com.example.nbarandomizer.viewModels.RosterStatusHost
 
 class RosterFragment : Fragment(), IPlayerDetailsListener {
     private var _binding: FragmentRosterBinding? = null
@@ -101,7 +102,9 @@ class RosterFragment : Fragment(), IPlayerDetailsListener {
         view.applyTopOverlayInset(controls) { inset ->
             header.updatePadding(top = headerPaddingTop + inset)
         }
-        sharedViewModel.uiState.observe(viewLifecycleOwner) { binding.loadingStatus.render(it) }
+        sharedViewModel.uiState.observe(viewLifecycleOwner) {
+            binding.loadingStatus.render(it, RosterStatusHost.Roster)
+        }
         sharedViewModel.detailsProgress.observe(viewLifecycleOwner) { binding.loadingStatus.progress = it }
         binding.root.avoidBottomNavigationOverlap(binding.filterButton)
         binding.filterButton.setBlurSource(binding.root)

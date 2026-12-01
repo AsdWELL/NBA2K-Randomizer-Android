@@ -22,13 +22,18 @@ import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.FileOutputStream
 
+enum class RosterStatusHost {
+    Randomizer,
+    Roster
+}
+
 sealed class UiState {
     data object Idle : UiState()
     data object LoadingRoster : UiState()
     data object SuccessRoster : UiState()
     data object LoadingDetails : UiState()
     data object SuccessDetails : UiState()
-    data class Error(val msg: String) : UiState()
+    data class Error(val msg: String, val host: RosterStatusHost) : UiState()
 }
 
 class SharedViewModel : ViewModel() {
@@ -137,7 +142,11 @@ class SharedViewModel : ViewModel() {
         downloadingDetailsJob = null
     }
 
-    fun downloadRosterAndDetails(playersService: PlayersService, epoch: Epoch) {
+    fun downloadRosterAndDetails(
+        playersService: PlayersService,
+        epoch: Epoch,
+        statusHost: RosterStatusHost
+    ) {
         stopDownloadingJob()
 
         this.epoch = epoch
@@ -157,7 +166,7 @@ class SharedViewModel : ViewModel() {
                 throw ex
             }
             catch (ex: Exception) {
-                _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить ростер")
+                _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить ростер", statusHost)
 
                 return@launch
             }
@@ -179,12 +188,17 @@ class SharedViewModel : ViewModel() {
             } catch (ex: CancellationException) {
                 throw ex
             } catch (ex: Exception) {
-                _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить атрибуты")
+                _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить атрибуты", statusHost)
             }
         }
     }
 
-    fun getRosterAndDetails(playersService: PlayersService, epoch: Epoch, version: Version2K) {
+    fun getRosterAndDetails(
+        playersService: PlayersService,
+        epoch: Epoch,
+        version: Version2K,
+        statusHost: RosterStatusHost
+    ) {
         if (selectedRoster.isNotEmpty() && this.epoch == epoch && this.version == version)
             return
 
@@ -212,7 +226,7 @@ class SharedViewModel : ViewModel() {
                 throw ex
             }
             catch (ex: Exception) {
-                _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить ростер")
+                _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить ростер", statusHost)
 
                 return@launch
             }
@@ -234,7 +248,7 @@ class SharedViewModel : ViewModel() {
                     throw ex
                 }
                 catch (ex: Exception) {
-                    _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить атрибуты")
+                    _uiState.value = UiState.Error(ex.message ?: "Не удалось загрузить атрибуты", statusHost)
 
                     playersDetails.clear()
 
