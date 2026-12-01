@@ -29,6 +29,7 @@ import com.example.nbarandomizer.viewModels.RandomizerViewModel
 import com.example.nbarandomizer.viewModels.UiState
 import java.io.File
 import java.io.FileOutputStream
+import kotlin.math.abs
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -43,6 +44,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private val pageCallback = object : ViewPager2.OnPageChangeCallback() {
+        override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+            updateRosterHeaderBlur(position + positionOffset)
+        }
+
         override fun onPageSelected(position: Int) {
             binding.loadingStatusContainer.isVisible = position == 0
         }
@@ -184,6 +189,7 @@ class MainActivity : AppCompatActivity() {
             registerOnPageChangeCallback(pageCallback)
         }
         binding.loadingStatusContainer.isVisible = binding.viewPager.currentItem == 0
+        updateRosterHeaderBlur(binding.viewPager.currentItem.toFloat())
 
         binding.bottomNavigation.setItems(listOf(
             GlassNavigationView.Item(R.id.tournament_navigation, R.drawable.emoji_events_24px,
@@ -200,6 +206,15 @@ class MainActivity : AppCompatActivity() {
                 supportFragmentManager.fragments.filterIsInstance<RosterFragment>()
                     .firstOrNull()?.scrollToTop()
             }
+        }
+    }
+
+    private fun updateRosterHeaderBlur(pagePosition: Float) {
+        val opacity = (1f - abs(pagePosition - 1f)).coerceIn(0f, 1f)
+        with(binding.rosterHeaderBlur) {
+            alpha = opacity
+            isVisible = opacity > 0f
+            setBlurSource(if (isVisible) binding.viewPager else null)
         }
     }
 

@@ -28,7 +28,7 @@ internal class BackdropBlurController(private val host: View) :
         if (host.isAttachedToWindow) observe()
     }
 
-    fun setSource(source: View, excludeHost: Boolean = false) {
+    fun setSource(source: View?, excludeHost: Boolean = false) {
         this.source = source
         this.excludeHost = excludeHost
         host.invalidate()
