@@ -21,6 +21,8 @@
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:paddingVertical="9dp"
             android:paddingHorizontal="35dp">
 
@@ -134,7 +136,9 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false">
 
                 <com.example.nbarandomizer.ui.components.GlassCapsuleLayout
                     android:id="@+id/sorting_capsule"
