@@ -44,6 +44,7 @@ internal class GlassDropdownPopup(
     private var progress = 0f
     private var closing = false
     private var pendingSelection: String? = null
+    private var labelTransition: DropdownLabelTransition? = null
 
     init {
         contentView = binding.root
@@ -73,6 +74,8 @@ internal class GlassDropdownPopup(
         setOnDismissListener {
             animator?.cancel()
             animator = null
+            labelTransition?.close()
+            labelTransition = null
             val selected = pendingSelection
             pendingSelection = null
             onClosed()
@@ -110,6 +113,10 @@ internal class GlassDropdownPopup(
                 return@doOnPreDraw
             }
             anchor.jumpDrawablesToCurrentState()
+            if (binding.menuHeader.titleLabel.isVisible) {
+                labelTransition = DropdownLabelTransition.create(anchor.menuLabelView,
+                    binding.menuHeader.titleLabel, binding.root)
+            }
             binding.menuContainer.isVisible = true
             renderProgress(0f)
             animateTo(1f)
@@ -219,6 +226,11 @@ internal class GlassDropdownPopup(
     }
 
     private fun renderTitleProgress(value: Float) {
+        labelTransition?.let {
+            it.setProgress(value)
+            binding.menuHeader.valueLabel.alpha = (1f - value / 0.25f).coerceIn(0f, 1f)
+            return
+        }
         val titleProgress = if (binding.menuHeader.titleLabel.isVisible)
             ((value - 0.1f) / 0.6f).coerceIn(0f, 1f) else 0f
         binding.menuHeader.valueLabel.alpha = 1f - titleProgress

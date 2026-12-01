@@ -8,6 +8,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import android.widget.Spinner
+import android.widget.TextView
 import com.example.nbarandomizer.databinding.ViewGlassDropdownFieldBinding
 
 class GlassDropdownView @JvmOverloads constructor(
@@ -21,6 +22,8 @@ class GlassDropdownView @JvmOverloads constructor(
     private var menu: GlassDropdownPopup? = null
 
     var onItemSelected: ((String) -> Unit)? = null
+
+    var menuLabelView: TextView? = null
 
     var menuBackgroundColor: Int? = null
         set(value) {

@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
-import androidx.annotation.StringRes
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.animation.doOnEnd
@@ -69,12 +69,13 @@ class FilterFragment : Fragment() {
         dropdown: GlassDropdownView,
         values: List<String>,
         selectedValue: String,
-        @StringRes title: Int,
+        label: TextView,
         addNoneValue: Boolean = true
     ) {
         dropdown.setItems(if (addNoneValue) listOf(FilterSettings.FILTER_NONE_VALUE) + values else values)
         dropdown.selectedValue = selectedValue
-        dropdown.menuTitle = getString(title)
+        dropdown.menuTitle = label.text
+        dropdown.menuLabelView = label
     }
 
     private fun initializeFilters() {
@@ -86,13 +87,13 @@ class FilterFragment : Fragment() {
         }
 
         initializeDropdown(binding.filterPositionView.root, Position.entries.map { it.toString() },
-            settings.position, R.string.position_label)
+            settings.position, binding.positionLabel)
 
         initializeDropdown(binding.filterTeamView.root,
-            sharedViewModel.selectedRoster.map { it.team }.distinct().sorted(), settings.team, R.string.team_label)
+            sharedViewModel.selectedRoster.map { it.team }.distinct().sorted(), settings.team, binding.teamLabel)
 
         initializeDropdown(binding.sortingView.root, SortingAttrs.entries.map { it.title },
-            settings.sortingAttr, R.string.sorting_label, addNoneValue = false)
+            settings.sortingAttr, binding.sortingLabel, addNoneValue = false)
 
         with(binding.sortDirectionView) {
             if (settings.sortAscending)
