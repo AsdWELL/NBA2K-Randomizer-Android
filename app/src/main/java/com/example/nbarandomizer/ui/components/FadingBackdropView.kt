@@ -10,6 +10,7 @@ import android.graphics.Shader
 import android.os.Build
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import com.example.nbarandomizer.R
 import com.google.android.material.color.MaterialColors
@@ -28,6 +29,7 @@ class FadingBackdropView @JvmOverloads constructor(
     }
     private val maskPaint = Paint().apply { blendMode = BlendMode.DST_IN }
     private val fallbackPaint = Paint()
+    private val shadePaint = Paint()
 
     fun setBlurSource(source: View?, excludeHost: Boolean = false) = backdrop.setSource(source, excludeHost)
 
@@ -41,6 +43,9 @@ class FadingBackdropView @JvmOverloads constructor(
         fallbackPaint.shader = LinearGradient(0f, fadeStart, 0f, h.toFloat(),
             ColorUtils.setAlphaComponent(surfaceColor, 230),
             ColorUtils.setAlphaComponent(surfaceColor, 0), Shader.TileMode.CLAMP)
+        shadePaint.shader = LinearGradient(0f, 0f, 0f, h.toFloat(),
+            ContextCompat.getColor(context, R.color.header_blur_top_shade),
+            Color.TRANSPARENT, Shader.TileMode.CLAMP)
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -57,5 +62,6 @@ class FadingBackdropView @JvmOverloads constructor(
         } else {
             canvas.drawRect(0f, 0f, right, bottom, fallbackPaint)
         }
+        canvas.drawRect(0f, 0f, right, bottom, shadePaint)
     }
 }
