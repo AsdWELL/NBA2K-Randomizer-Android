@@ -22,6 +22,12 @@ class GlassDropdownView @JvmOverloads constructor(
 
     var onItemSelected: ((String) -> Unit)? = null
 
+    var menuTitle: CharSequence? = null
+        set(value) {
+            field = value
+            menu?.updateTitle()
+        }
+
     var selectedValue: String
         get() = binding.valueLabel.text.toString()
         set(value) {

@@ -33,6 +33,7 @@
                 android:layout_weight="1"
                 android:choiceMode="singleChoice"
                 android:divider="@null"
+                android:scrollbars="vertical"
                 android:paddingVertical="@dimen/dropdown_menu_list_padding" />
         </LinearLayout>
     </com.example.nbarandomizer.ui.components.GlassCardView>

@@ -15,6 +15,7 @@ import android.view.WindowManager
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.PopupWindow
+import androidx.core.view.doOnLayout
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.interpolator.view.animation.LinearOutSlowInInterpolator
@@ -55,6 +56,7 @@ internal class GlassDropdownPopup(
         binding.menuContainer.setOnClickListener {}
         binding.menuHeader.root.setOnClickListener { dismiss() }
         binding.menuContainer.setBlurSource(blurSource)
+        binding.optionsList.isVerticalScrollBarEnabled = false
         binding.optionsList.adapter = ArrayAdapter(anchor.context, R.layout.item_glass_dropdown_option, items)
         binding.optionsList.setOnItemClickListener { _, _, position, _ ->
             if (!closing) {
@@ -76,9 +78,18 @@ internal class GlassDropdownPopup(
 
     fun updateSelection(value: String) {
         binding.menuHeader.valueLabel.text = value
-        binding.menuHeader.root.contentDescription = value
+        updateTitle()
         val index = items.indexOf(value)
         if (index >= 0) binding.optionsList.setItemChecked(index, true)
+    }
+
+    fun updateTitle() {
+        val title = anchor.menuTitle
+        binding.menuHeader.titleLabel.text = title
+        binding.menuHeader.titleLabel.isVisible = !title.isNullOrEmpty()
+        binding.menuHeader.root.contentDescription = title?.takeIf { it.isNotEmpty() }
+            ?: binding.menuHeader.valueLabel.text
+        renderTitleProgress(progress)
     }
 
     fun show() {
@@ -111,7 +122,10 @@ internal class GlassDropdownPopup(
         visibleBounds.offset(-rootLocation[0], -rootLocation[1])
         if (!visibleBounds.intersect(0, 0, binding.root.width, binding.root.height)) return false
         val margin = anchor.resources.getDimensionPixelSize(R.dimen.dropdown_menu_screen_margin)
-        visibleBounds.inset(margin, 0)
+        // Preserve the anchor's edge when it is closer to the screen edge than the usual menu margin.
+        val horizontalMargin = min(margin, min(sourceBounds.left - visibleBounds.left,
+            visibleBounds.right - sourceBounds.right).coerceAtLeast(0f).roundToInt())
+        visibleBounds.inset(horizontalMargin, 0)
         if (visibleBounds.width() <= 0 || visibleBounds.height() <= 0) return false
 
         val menuWidth = min(visibleBounds.width().toFloat(), max(sourceBounds.width(),
@@ -151,6 +165,7 @@ internal class GlassDropdownPopup(
 
     private fun animateTo(target: Float) {
         animator?.cancel()
+        binding.optionsList.isVerticalScrollBarEnabled = false
         animator = ValueAnimator.ofFloat(progress, target).apply {
             duration = (250L * abs(target - progress)).roundToInt().toLong()
             interpolator = LinearOutSlowInInterpolator()
@@ -166,7 +181,12 @@ internal class GlassDropdownPopup(
                     if (cancelled) return
                     animator = null
                     if (target == 0f) finishDismiss()
-                    else binding.optionsList.requestFocus()
+                    else binding.menuContainer.doOnLayout {
+                        if (isShowing && !closing && progress == 1f) {
+                            binding.optionsList.isVerticalScrollBarEnabled = true
+                            binding.optionsList.requestFocus()
+                        }
+                    }
                 }
             })
             start()
@@ -186,5 +206,13 @@ internal class GlassDropdownPopup(
             anchor.resources.getDimension(R.dimen.dropdown_menu_corner_radius))
         binding.optionsList.alpha = ((value - 0.15f) / 0.5f).coerceIn(0f, 1f)
         binding.menuHeader.dropdownArrow.rotation = value * 180f
+        renderTitleProgress(value)
+    }
+
+    private fun renderTitleProgress(value: Float) {
+        val titleProgress = if (binding.menuHeader.titleLabel.isVisible)
+            ((value - 0.1f) / 0.6f).coerceIn(0f, 1f) else 0f
+        binding.menuHeader.valueLabel.alpha = 1f - titleProgress
+        binding.menuHeader.titleLabel.alpha = titleProgress
     }
 }

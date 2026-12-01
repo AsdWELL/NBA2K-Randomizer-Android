@@ -7,16 +7,12 @@
 
     <TextView
         android:id="@+id/value_label"
-        style="@style/Widget.NBARandomizer.SearchText"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:ellipsize="end"
-        android:gravity="center_vertical"
-        android:importantForAccessibility="no"
-        android:paddingStart="16dp"
-        android:paddingEnd="48dp"
-        android:singleLine="true"
-        android:textColor="?attr/colorOnSurface" />
+        style="@style/Widget.NBARandomizer.DropdownText" />
+
+    <TextView
+        android:id="@+id/title_label"
+        style="@style/Widget.NBARandomizer.DropdownText"
+        android:visibility="gone" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/dropdown_arrow"

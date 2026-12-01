@@ -169,6 +169,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initializeSpinners() {
+        binding.epochSpinner.root.menuTitle = getString(R.string.roster_epoch_menu_title)
+        binding.versionSpinner.root.menuTitle = getString(R.string.roster_version_menu_title)
         initializeSpinner(binding.epochSpinner.root, Epoch.entries.map { it.toString() })
         binding.epochSpinner.root.selectedValue = sharedViewModel.epoch.toString()
 
