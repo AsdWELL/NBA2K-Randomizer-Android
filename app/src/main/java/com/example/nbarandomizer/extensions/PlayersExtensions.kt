@@ -18,13 +18,15 @@ fun MutableList<Player>.getNextPlayer(): Player {
 }
 
 fun MutableList<Player>.getNextPlayerByPosition(position: Position): Player {
-    val player = this.find { it.position.contains(position.name) }
+    val player = this.find { it.canPlay(position) }
         ?: throw PlayerNotFoundException("с позицией $position")
 
     remove(player)
 
     return player
 }
+
+fun Player.canPlay(position: Position): Boolean = this.position.contains(position.name)
 
 fun MutableList<Player>.generateTeams(playersCount: Int, teamsCount: Int = 1): List<Player> {
     val newCount = playersCount * teamsCount

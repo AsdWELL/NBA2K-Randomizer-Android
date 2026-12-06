@@ -8,6 +8,7 @@
     <string name="positionsTitle">Позиции</string>
     <string name="resetBtnText">Сбросить</string>
     <string name="twoTeamsText">Две команды</string>
+    <string name="balanced_mode_label">Сбалансировать</string>
     <string name="overallText">Overall</string>
     <string name="saveFiltersBtnText">Сохранить</string>
     <string name="name_label">Имя</string>
