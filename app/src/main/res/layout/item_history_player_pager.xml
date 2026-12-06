@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/history_player_card_margin">
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/player_pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:saveEnabled="false" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/history_player_controls_height"
+        android:layout_gravity="bottom"
+        android:paddingHorizontal="4dp">
+
+        <ImageButton
+            android:id="@+id/previous_player"
+            android:layout_width="@dimen/history_player_control_width"
+            android:layout_height="0dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/history_previous_player"
+            android:rotation="180"
+            android:src="@drawable/history_chevron_right_24px"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/roster_player_name" />
+
+        <TextView
+            android:id="@+id/replacements_count"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:autoSizeMaxTextSize="13sp"
+            android:autoSizeMinTextSize="9dp"
+            android:autoSizeStepGranularity="1px"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/roster_player_name"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/next_player"
+            app:layout_constraintStart_toEndOf="@id/previous_player"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/next_player"
+            android:layout_width="@dimen/history_player_control_width"
+            android:layout_height="0dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/history_next_player"
+            android:src="@drawable/history_chevron_right_24px"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/roster_player_name" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

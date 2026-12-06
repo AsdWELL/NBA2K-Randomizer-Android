@@ -9,13 +9,15 @@ import com.example.nbarandomizer.R
 import com.example.nbarandomizer.databinding.ItemGameBinding
 import com.example.nbarandomizer.listeners.IPlayerDetailsListener
 import com.example.nbarandomizer.models.Game
+import com.example.nbarandomizer.viewModels.HistoryViewModel
 
 class HistoryViewHolder(
     private val binding: ItemGameBinding,
     private val sharedRecycledPool: RecyclerView.RecycledViewPool,
-    listener: IPlayerDetailsListener
+    listener: IPlayerDetailsListener,
+    historyViewModel: HistoryViewModel
 ) : RecyclerView.ViewHolder(binding.root) {
-    private val singleGameAdapter = PlayerRowAdapter.history(listener)
+    private val singleGameAdapter = HistoryPlayerAdapter(listener, historyViewModel)
 
     private val gridLayoutManager = GridLayoutManager(itemView.context, 1).apply {
         isItemPrefetchEnabled = true
@@ -38,7 +40,7 @@ class HistoryViewHolder(
     }
 
     fun bind(game: Game, index: Int) {
-        singleGameAdapter.submitList(game.usedPlayers)
+        singleGameAdapter.submitGame(game, index)
         gridLayoutManager.spanCount = game.teamsCount
 
         binding.gameLabel.text = itemView.context.getString(R.string.history_game_number, index + 1)
@@ -49,7 +51,10 @@ class HistoryViewHolder(
     }
 }
 
-class HistoryAdapter(private val listener: IPlayerDetailsListener) : RecyclerView.Adapter<HistoryViewHolder>() {
+class HistoryAdapter(
+    private val listener: IPlayerDetailsListener,
+    private val historyViewModel: HistoryViewModel
+) : RecyclerView.Adapter<HistoryViewHolder>() {
     lateinit var games: List<Game>
 
     private val sharedPool = RecyclerView.RecycledViewPool().apply {
@@ -60,7 +65,7 @@ class HistoryAdapter(private val listener: IPlayerDetailsListener) : RecyclerVie
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemGameBinding.inflate(inflater, parent, false)
 
-        return HistoryViewHolder(binding, sharedPool, listener)
+        return HistoryViewHolder(binding, sharedPool, listener, historyViewModel)
     }
 
     override fun getItemCount(): Int {

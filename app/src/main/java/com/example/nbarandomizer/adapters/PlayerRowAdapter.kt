@@ -36,8 +36,8 @@ class PlayerRowAdapter<T : IPlayerBase> private constructor(
             onClick = { player, view -> listener.showPlayerDetails(player, view) }
         )
 
-        fun history(listener: IPlayerDetailsListener): PlayerRowAdapter<Player> = PlayerRowAdapter(
-            PlayerRowView.Companion::history, PlayerDiffCallback(),
+        fun history(listener: IPlayerDetailsListener, controlsHeight: Int): PlayerRowAdapter<Player> = PlayerRowAdapter(
+            { parent -> PlayerRowView.history(parent, controlsHeight) }, PlayerDiffCallback(),
             onLongClick = { player, view -> listener.showPlayerDetails(player, view) }
         )
     }

@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.nbarandomizer.R
 import com.example.nbarandomizer.adapters.HistoryAdapter
@@ -22,6 +23,7 @@ import com.example.nbarandomizer.extensions.show
 import com.example.nbarandomizer.listeners.IPlayerDetailsListener
 import com.example.nbarandomizer.models.IPlayerBase
 import com.example.nbarandomizer.ui.playerDetails.PlayerDetailsFragment
+import com.example.nbarandomizer.viewModels.HistoryViewModel
 import com.example.nbarandomizer.viewModels.RandomizerViewModel
 import com.example.nbarandomizer.viewModels.SharedViewModel
 
@@ -36,6 +38,7 @@ class HistoryFragment : Fragment(), IPlayerDetailsListener {
 
     private val randomizerViewModel: RandomizerViewModel by activityViewModels()
     private val sharedViewModel: SharedViewModel by activityViewModels()
+    private val historyViewModel: HistoryViewModel by viewModels()
 
     private val history get() = randomizerViewModel.history
 
@@ -59,7 +62,7 @@ class HistoryFragment : Fragment(), IPlayerDetailsListener {
             return
         }
 
-        adapter = HistoryAdapter(this)
+        adapter = HistoryAdapter(this, historyViewModel)
         adapter.games = history.games
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.adapter = adapter

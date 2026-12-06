@@ -15,7 +15,11 @@ import com.example.nbarandomizer.models.Player
 import com.example.nbarandomizer.models.SearchPlayerResult
 import com.example.nbarandomizer.ui.providers.TeamAppearanceProvider
 
-class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
+class PlayerRowCardView(
+    parent: ViewGroup,
+    private val mode: Mode,
+    historyControlsHeight: Int = 0
+) {
     enum class Mode { ROSTER, SEARCH, HISTORY }
 
     private val binding = ItemPlayerBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -33,7 +37,7 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
             binding.threePtCardView.visibility = View.GONE
             binding.dunkCardView.visibility = View.GONE
         }
-        if (mode == Mode.HISTORY) configureHistory()
+        if (mode == Mode.HISTORY) configureHistory(historyControlsHeight)
     }
 
     fun bind(player: Player) {
@@ -49,15 +53,21 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
         binding.overallCardView.bind(player.overall)
     }
 
-    private fun configureHistory() {
+    private fun configureHistory(controlsHeight: Int) {
         binding.root.isClickable = true
         binding.root.setRippleColorResource(R.color.player_card_ripple)
         val resources = binding.root.resources
-        val margin = resources.getDimensionPixelSize(R.dimen.history_player_card_margin)
         binding.root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            setMargins(margin, margin, margin, margin)
-            marginStart = margin
-            marginEnd = margin
+            height = ViewGroup.LayoutParams.MATCH_PARENT
+            setMargins(0, 0, 0, 0)
+            marginStart = 0
+            marginEnd = 0
+        }
+        binding.teamBackground.updateLayoutParams<ViewGroup.LayoutParams> {
+            height = ViewGroup.LayoutParams.MATCH_PARENT
+        }
+        binding.playerContent.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            bottomMargin = controlsHeight
         }
         val horizontalPadding = resources.getDimensionPixelSize(R.dimen.history_player_horizontal_padding)
         val verticalPadding = resources.getDimensionPixelSize(R.dimen.history_player_vertical_padding)
@@ -65,6 +75,8 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
         binding.teamLogo.updateLayoutParams<ConstraintLayout.LayoutParams> {
             width = 0
             startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+            topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+            bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
         }
         configureHistoryInfo()
     }
@@ -102,6 +114,8 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
         }
         binding.info.details.apply {
             textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
             setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.history_player_details_size))
         }
 
