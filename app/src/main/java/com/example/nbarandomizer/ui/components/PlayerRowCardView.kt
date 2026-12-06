@@ -40,6 +40,7 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
         background.bind(player.team)
         info.bind(player)
         if (mode == Mode.ROSTER) ratings.bind(player)
+        else binding.overallCardView.bind(player.overall)
     }
 
     fun bind(player: SearchPlayerResult) {
@@ -51,7 +52,6 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
     private fun configureHistory() {
         binding.root.isClickable = true
         binding.root.setRippleColorResource(R.color.player_card_ripple)
-        binding.overallCardView.visibility = View.GONE
         val resources = binding.root.resources
         val margin = resources.getDimensionPixelSize(R.dimen.history_player_card_margin)
         binding.root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
@@ -76,12 +76,11 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
         val infoRoot = binding.info.root
         val header = binding.info.textContent
 
-        // Reuse the same photo and text views: a photo/name row followed by the description.
+        // Reuse the photo and name above a row with the description and overall rating.
         infoRoot.orientation = LinearLayout.VERTICAL
         header.removeView(binding.info.details)
         infoRoot.removeView(binding.info.photoContainer)
         header.addView(binding.info.photoContainer, 0, LinearLayout.LayoutParams(photoSize, photoSize))
-        infoRoot.addView(binding.info.details)
         header.orientation = LinearLayout.HORIZONTAL
         header.gravity = Gravity.CENTER_VERTICAL
         header.updateLayoutParams<LinearLayout.LayoutParams> {
@@ -104,9 +103,23 @@ class PlayerRowCardView(parent: ViewGroup, private val mode: Mode) {
         binding.info.details.apply {
             textAlignment = View.TEXT_ALIGNMENT_VIEW_START
             setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.history_player_details_size))
-            updateLayoutParams<LinearLayout.LayoutParams> {
-                topMargin = textSpacing
-            }
         }
+
+        val overall = binding.overallCardView
+        val ratingSize = resources.getDimensionPixelSize(R.dimen.history_player_rating_size)
+        overall.radius = resources.getDimension(R.dimen.history_player_rating_radius)
+        overall.setValueTextSize(resources.getDimension(R.dimen.history_player_rating_text_size))
+        binding.playerContent.removeView(overall)
+
+        val descriptionRow = LinearLayout(infoRoot.context).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(binding.info.details, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(overall, LinearLayout.LayoutParams(ratingSize, ratingSize).apply {
+                marginStart = textSpacing
+            })
+        }
+        infoRoot.addView(descriptionRow, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = textSpacing })
     }
 }

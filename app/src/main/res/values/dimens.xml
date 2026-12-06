@@ -6,6 +6,9 @@
     <dimen name="history_player_text_spacing">6dp</dimen>
     <dimen name="history_player_name_size">13sp</dimen>
     <dimen name="history_player_details_size">11sp</dimen>
+    <dimen name="history_player_rating_size">24dp</dimen>
+    <dimen name="history_player_rating_radius">8dp</dimen>
+    <dimen name="history_player_rating_text_size">14sp</dimen>
     <dimen name="history_player_card_margin">4dp</dimen>
     <dimen name="history_player_horizontal_padding">8dp</dimen>
     <dimen name="history_player_vertical_padding">9dp</dimen>
