@@ -2,6 +2,7 @@ package com.example.nbarandomizer.ui.components
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -11,6 +12,7 @@ import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.example.nbarandomizer.R
+import com.example.nbarandomizer.extensions.getPositionRelativeTo
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -21,9 +23,9 @@ class HeaderImageMorphView @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
-    private val sourceLocation = IntArray(2)
-    private val targetLocation = IntArray(2)
-    private val hostLocation = IntArray(2)
+    private val positionMatrix = Matrix()
+    private val sourceLocation = FloatArray(2)
+    private val targetLocation = FloatArray(2)
     private val startImage = RectF()
     private val endImage = RectF()
     private val startClip = RectF()
@@ -66,21 +68,20 @@ class HeaderImageMorphView @JvmOverloads constructor(
             return
         }
         drawable ?: return
-        source.getLocationOnScreen(sourceLocation)
-        target.getLocationOnScreen(targetLocation)
-        getLocationOnScreen(hostLocation)
+        source.getPositionRelativeTo(this, positionMatrix, sourceLocation)
+        target.getPositionRelativeTo(this, positionMatrix, targetLocation)
         startClip.set(
-            (sourceLocation[0] - hostLocation[0] + source.paddingLeft).toFloat(),
-            (sourceLocation[1] - hostLocation[1] + source.paddingTop).toFloat(),
-            (sourceLocation[0] - hostLocation[0] + source.width - source.paddingRight).toFloat(),
-            (sourceLocation[1] - hostLocation[1] + source.height - source.paddingBottom).toFloat()
+            sourceLocation[0] + source.paddingLeft,
+            sourceLocation[1] + source.paddingTop,
+            sourceLocation[0] + source.width - source.paddingRight,
+            sourceLocation[1] + source.height - source.paddingBottom
         )
         startClip.offset(0f, sourceOffsetY)
         endClip.set(
-            (targetLocation[0] - hostLocation[0] + target.paddingLeft).toFloat(),
-            (targetLocation[1] - hostLocation[1] + target.paddingTop).toFloat(),
-            (targetLocation[0] - hostLocation[0] + target.width - target.paddingRight).toFloat(),
-            (targetLocation[1] - hostLocation[1] + target.height - target.paddingBottom).toFloat()
+            targetLocation[0] + target.paddingLeft,
+            targetLocation[1] + target.paddingTop,
+            targetLocation[0] + target.width - target.paddingRight,
+            targetLocation[1] + target.height - target.paddingBottom
         )
         startImage.set(drawable.bounds)
         source.imageMatrix.mapRect(startImage)

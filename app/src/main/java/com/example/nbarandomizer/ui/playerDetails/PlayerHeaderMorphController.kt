@@ -1,25 +1,24 @@
 package com.example.nbarandomizer.ui.playerDetails
 
+import android.graphics.Matrix
 import android.graphics.Rect
 import android.view.View
 import android.view.ViewTreeObserver
 import com.example.nbarandomizer.databinding.FragmentPlayerDetailsBinding
+import com.example.nbarandomizer.extensions.getPositionRelativeTo
 
 internal class PlayerHeaderMorphController(
     private val binding: FragmentPlayerDetailsBinding
 ) : ViewTreeObserver.OnPreDrawListener {
     private val observer = binding.root.viewTreeObserver
-    private val sourceLocation = IntArray(2)
-    private val targetLocation = IntArray(2)
-    private val hostLocation = IntArray(2)
+    private val positionMatrix = Matrix()
+    private val sourceLocation = FloatArray(2)
+    private val targetLocation = FloatArray(2)
     private val backgroundClip = Rect()
     private val sourceRadius = binding.overallCardView.radius
     private val sourceTextSize = binding.overallCardView.valueTextSize
-    private val sourcePivotX = binding.overallCardView.pivotX
-    private val sourcePivotY = binding.overallCardView.pivotY
     private val sourceLogoAlpha = binding.teamLogo.alpha
     private val targetLogoAlpha = binding.collapsedTeamLogo.alpha
-    private val targetRatingVisibility = binding.collapsedOverall.visibility
     private var progress = 0f
     private var scrollingFraction = 1f
 
@@ -36,6 +35,7 @@ internal class PlayerHeaderMorphController(
     }
 
     override fun onPreDraw(): Boolean {
+        if (!binding.root.isAttachedToWindow) return true
         with(binding) {
             // Cancel the expanded header's scrolling/parallax displacement so each element
             // follows one path to its pinned slot, rather than passing it and moving back.
@@ -77,15 +77,14 @@ internal class PlayerHeaderMorphController(
         val source = overallCardView
         val target = collapsedOverall
         if (source.width == 0 || target.width == 0) return@with
-        expandedOverallAnchor.getLocationOnScreen(sourceLocation)
-        target.getLocationOnScreen(targetLocation)
-        overallMotionLayer.getLocationOnScreen(hostLocation)
+        expandedOverallAnchor.getPositionRelativeTo(overallMotionLayer, positionMatrix, sourceLocation)
+        target.getPositionRelativeTo(overallMotionLayer, positionMatrix, targetLocation)
         val sourceX = sourceLocation[0]
         val sourceY = sourceLocation[1]
         val scale = 1f + (target.width.toFloat() / source.width - 1f) * progress
-        source.translationX = sourceX - hostLocation[0] - source.left +
+        source.translationX = sourceX - source.left +
             (targetLocation[0] - sourceX) * progress
-        source.translationY = sourceY - hostLocation[1] - source.top +
+        source.translationY = sourceY - source.top +
             (targetLocation[1] - sourceY) * progress + sourceOffsetY * (1f - progress)
         source.scaleX = scale
         source.scaleY = scale
@@ -94,25 +93,9 @@ internal class PlayerHeaderMorphController(
         source.setValueTextScale(textSize / (sourceTextSize * scale))
     }
 
-    fun close() = with(binding) {
+    fun close() {
         if (observer.isAlive) observer.removeOnPreDrawListener(this@PlayerHeaderMorphController)
-        photo.alpha = 1f
-        smallPhotoContainer.alpha = 1f
-        teamLogo.alpha = sourceLogoAlpha
-        collapsedTeamLogo.alpha = targetLogoAlpha
-        collapsedOverall.visibility = targetRatingVisibility
-        teamBackground.clipBounds = null
-        headerShade.clipBounds = null
-        headerBottomFade.translationY = 0f
-        overallCardView.apply {
-            translationX = 0f
-            translationY = 0f
-            scaleX = 1f
-            scaleY = 1f
-            pivotX = sourcePivotX
-            pivotY = sourcePivotY
-            radius = sourceRadius
-            setValueTextScale(1f)
-        }
+        // The container transform can still draw this hierarchy after onDestroyView.
+        // Keep its last visual state until the outgoing view is discarded.
     }
 }

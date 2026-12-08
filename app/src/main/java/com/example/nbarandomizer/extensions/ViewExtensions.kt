@@ -1,6 +1,7 @@
 package com.example.nbarandomizer.extensions
 
 import android.content.Context
+import android.graphics.Matrix
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -35,6 +36,16 @@ fun View.hide() {
 
 fun View.gone() {
     this.visibility = View.GONE
+}
+
+/** Maps an origin between views in the same hierarchy without relying on window attachment. */
+internal fun View.getPositionRelativeTo(other: View, matrix: Matrix, position: FloatArray) {
+    matrix.reset()
+    transformMatrixToGlobal(matrix)
+    other.transformMatrixToLocal(matrix)
+    position[0] = 0f
+    position[1] = 0f
+    matrix.mapPoints(position)
 }
 
 fun View.findByTransitionName(name: String, excluded: View? = null): View? {
