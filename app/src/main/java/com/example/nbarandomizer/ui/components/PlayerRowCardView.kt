@@ -106,6 +106,7 @@ class PlayerRowCardView(
 
         // Reuse the photo and name above a row with the description and overall rating.
         infoRoot.orientation = LinearLayout.VERTICAL
+        infoRoot.clipChildren = false
         header.removeView(binding.info.details)
         infoRoot.removeView(binding.info.photoContainer)
         header.addView(binding.info.photoContainer, 0, LinearLayout.LayoutParams(photoSize, photoSize).apply {
@@ -146,6 +147,8 @@ class PlayerRowCardView(
 
         val descriptionRow = LinearLayout(infoRoot.context).apply {
             gravity = Gravity.CENTER_VERTICAL
+            clipChildren = false
+            clipToPadding = false
             minimumHeight = resources.getDimensionPixelSize(R.dimen.history_player_description_min_height)
             addView(binding.info.details, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(overall, LinearLayout.LayoutParams(ratingSize, ratingSize).apply {
