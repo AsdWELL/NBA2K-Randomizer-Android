@@ -23,7 +23,6 @@
     <string name="history_label">История</string>
     <string name="history_game_number">Игра %1$d</string>
     <string name="history_team_number">Команда %1$d</string>
-    <string name="history_replacements_count">Замены: %1$d</string>
     <string name="history_previous_player">Предыдущий игрок</string>
     <string name="history_next_player">Следующий игрок</string>
     <plurals name="history_teams_count">
