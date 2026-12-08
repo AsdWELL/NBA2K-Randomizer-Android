@@ -85,6 +85,8 @@ class PlayerDetailsFragment : Fragment() {
     private var fullscreenParent: ViewGroup? = null
     private var parentClippedToPadding = true
     private val readyPages = mutableSetOf<Class<out Fragment>>()
+    private var nicknameKeyboardController: NicknameKeyboardController? = null
+    private var headerOffset = 0
 
     private fun setMainInfo() {
         val player = detailsViewModel.player
@@ -147,6 +149,7 @@ class PlayerDetailsFragment : Fragment() {
             header.detailsNavigation.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 bottomMargin = navigationBottomMargin + systemBars.bottom
             }
+            nicknameKeyboardController?.onInsets(insets)
             insets
         }
         ViewCompat.requestApplyInsets(header.root)
@@ -172,6 +175,10 @@ class PlayerDetailsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         postponeEnterTransition()
         enterFinished = savedInstanceState != null
+        if (detailsViewModel.nicknameEditable) {
+            nicknameKeyboardController = NicknameKeyboardController(binding, requireActivity().window,
+                ::updateHeaderAppearance)
+        }
         configureSystemInsets()
         setMainInfo()
         binding.detailsNavigation.setItems(listOf(
@@ -196,12 +203,10 @@ class PlayerDetailsFragment : Fragment() {
         binding.backBtn.setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
-        binding.appBarLayout.addOnOffsetChangedListener { appBarLayout, verticalOffset ->
-            val total = appBarLayout.totalScrollRange
-            val percentage = if (total == 0) 0f else abs(verticalOffset).toFloat() / total
-            binding.expandedHeader.alpha = (1f - percentage * 1.5f).coerceIn(0f, 1f)
-            binding.collapsedHeader.alpha = percentage
-            binding.collapsedBackground.alpha = percentage
+        binding.appBarLayout.addOnOffsetChangedListener { _, verticalOffset ->
+            headerOffset = verticalOffset
+            updateHeaderAppearance()
+            nicknameKeyboardController?.onHeaderOffsetChanged()
         }
 
         detailsViewModel.details.observe(viewLifecycleOwner) { details ->
@@ -239,6 +244,16 @@ class PlayerDetailsFragment : Fragment() {
 
         configureTransitions()
         view.doOnPreDraw { startPostponedEnterTransition() }
+    }
+
+    private fun updateHeaderAppearance() {
+        val total = binding.appBarLayout.totalScrollRange
+        val percentage = if (total == 0) 0f else abs(headerOffset).toFloat() / total
+        val expandedAlpha = (1f - percentage * 1.5f).coerceIn(0f, 1f)
+        val editingFraction = nicknameKeyboardController?.editingFraction ?: 0f
+        binding.expandedHeader.alpha = expandedAlpha + (1f - expandedAlpha) * editingFraction
+        binding.collapsedHeader.alpha = percentage
+        binding.collapsedBackground.alpha = percentage
     }
 
     internal fun onPageReady(page: Fragment) {
@@ -332,6 +347,9 @@ class PlayerDetailsFragment : Fragment() {
 
     override fun onDestroyView() {
         if (isRemoving || activity?.isFinishing == true) saveNickname()
+        nicknameKeyboardController?.close()
+        nicknameKeyboardController = null
+        headerOffset = 0
         binding.detailsNavigation.detachFromViewPager()
         binding.viewPager.adapter = null
         ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
