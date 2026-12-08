@@ -8,6 +8,13 @@
     android:background="?android:attr/colorBackground"
     tools:context=".ui.playerDetails.PlayerDetailsFragment">
 
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
@@ -170,10 +177,18 @@
                 android:importantForAccessibility="noHideDescendants"
                 app:layout_collapseMode="pin">
 
+                <com.example.nbarandomizer.ui.components.FadingBackdropView
+                    android:id="@+id/collapsed_header_blur"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:visibility="invisible" />
+
                 <View
                     android:id="@+id/collapsed_team_background"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
+                    android:layout_height="match_parent"
+                    android:alpha="0.35" />
 
                 <ImageView
                     android:id="@+id/collapsed_team_logo"
@@ -265,13 +280,6 @@
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
-
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/viewPager"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
     <com.example.nbarandomizer.ui.components.GlassNavigationView
         android:id="@+id/details_navigation"

@@ -15,10 +15,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.NestedScrollView
 import androidx.core.widget.doAfterTextChanged
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -139,11 +141,17 @@ class PlayerDetailsFragment : Fragment() {
             root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = -(parent?.paddingTop ?: 0)
             }
-            header.heroContent.updatePadding(top = toolbarHeight + systemBars.top)
-            header.toolbar.updateLayoutParams { height = toolbarHeight + systemBars.top }
-            header.collapsedBackground.updateLayoutParams { height = toolbarHeight + systemBars.top }
+            val compactHeaderHeight = toolbarHeight + systemBars.top
+            header.heroContent.updatePadding(top = compactHeaderHeight)
+            header.toolbar.updateLayoutParams { height = compactHeaderHeight }
+            header.collapsedBackground.updateLayoutParams { height = compactHeaderHeight }
             header.toolbar.updatePadding(top = systemBars.top)
-            header.collapsingToolbar.minimumHeight = toolbarHeight + systemBars.top
+            header.collapsingToolbar.minimumHeight = compactHeaderHeight
+            // Let the page fill the space behind the pinned toolbar. Its top padding
+            // preserves the initial content position and scrolls away with the page.
+            header.viewPager.updateLayoutParams<CoordinatorLayout.LayoutParams> {
+                topMargin = -compactHeaderHeight
+            }
             header.overallLayout.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = overallTopMargin + systemBars.top
             }
@@ -267,6 +275,11 @@ class PlayerDetailsFragment : Fragment() {
         binding.expandedHeader.alpha = expandedAlpha + (1f - expandedAlpha) * editingFraction
         binding.collapsedHeader.alpha = percentage
         binding.collapsedBackground.alpha = percentage
+        val backdropVisible = percentage > 0f
+        if (binding.collapsedHeaderBlur.isVisible != backdropVisible) {
+            binding.collapsedHeaderBlur.isVisible = backdropVisible
+            binding.collapsedHeaderBlur.setBlurSource(if (backdropVisible) binding.viewPager else null)
+        }
     }
 
     internal fun onPageReady(page: Fragment) {
@@ -278,13 +291,15 @@ class PlayerDetailsFragment : Fragment() {
     }
 
     internal fun configurePageInsets(page: View) {
+        val contentPaddingTop = page.paddingTop
         val contentGap = maxOf(page.paddingBottom,
             resources.getDimensionPixelSize(R.dimen.bottom_navigation_action_gap))
         val reservedBottom = contentGap +
             resources.getDimensionPixelSize(R.dimen.bottom_navigation_height) +
             resources.getDimensionPixelSize(R.dimen.bottom_navigation_bottom_margin)
         ViewCompat.setOnApplyWindowInsetsListener(page) { view, insets ->
-            view.updatePadding(bottom = reservedBottom +
+            view.updatePadding(top = contentPaddingTop + binding.toolbar.layoutParams.height,
+                bottom = reservedBottom +
                 insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom)
             insets
         }
@@ -363,6 +378,7 @@ class PlayerDetailsFragment : Fragment() {
         nicknameKeyboardController?.close()
         nicknameKeyboardController = null
         headerOffset = 0
+        binding.collapsedHeaderBlur.setBlurSource(null)
         binding.detailsNavigation.detachFromViewPager()
         binding.viewPager.adapter = null
         ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
