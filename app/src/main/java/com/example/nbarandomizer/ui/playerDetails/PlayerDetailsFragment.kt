@@ -15,7 +15,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
-import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.NestedScrollView
@@ -89,6 +88,7 @@ class PlayerDetailsFragment : Fragment() {
     private var parentClippedToPadding = true
     private val readyPages = mutableSetOf<Class<out Fragment>>()
     private var nicknameKeyboardController: NicknameKeyboardController? = null
+    private var headerMorphController: PlayerHeaderMorphController? = null
     private var headerOffset = 0
 
     private fun setMainInfo() {
@@ -114,6 +114,7 @@ class PlayerDetailsFragment : Fragment() {
             TeamCardBackgroundView(teamBackground, teamLogo, 0f, appearances).bind(player.team)
             TeamCardBackgroundView(collapsedTeamBackground, collapsedTeamLogo, 0f, appearances)
                 .bind(player.team)
+            collapsedHeaderBlur.setSurfaceTint(collapsedTeamBackground.background, 0.35f)
             val contentColor = MaterialColors.getColor(root, android.R.attr.colorBackground)
             headerBottomFade.background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
@@ -128,6 +129,7 @@ class PlayerDetailsFragment : Fragment() {
         previousLightStatusBars = WindowCompat.getInsetsController(window, window.decorView)
             .isAppearanceLightStatusBars
         val toolbarHeight = header.toolbar.layoutParams.height
+        val backdropFadeHeight = resources.getDimensionPixelSize(R.dimen.header_blur_fade_height)
         val overallTopMargin = resources.getDimensionPixelSize(R.dimen.player_details_overall_top_margin)
         val navigationBottomMargin = resources.getDimensionPixelSize(R.dimen.bottom_navigation_bottom_margin)
         ViewCompat.setOnApplyWindowInsetsListener(header.root) { root, insets ->
@@ -145,6 +147,7 @@ class PlayerDetailsFragment : Fragment() {
             header.heroContent.updatePadding(top = compactHeaderHeight)
             header.toolbar.updateLayoutParams { height = compactHeaderHeight }
             header.collapsedBackground.updateLayoutParams { height = compactHeaderHeight }
+            header.collapsedHeaderBlur.updateLayoutParams { height = compactHeaderHeight + backdropFadeHeight }
             header.toolbar.updatePadding(top = systemBars.top)
             header.collapsingToolbar.minimumHeight = compactHeaderHeight
             // Let the page fill the space behind the pinned toolbar. Its top padding
@@ -190,6 +193,7 @@ class PlayerDetailsFragment : Fragment() {
         }
         configureSystemInsets()
         setMainInfo()
+        headerMorphController = PlayerHeaderMorphController(binding)
         binding.detailsNavigation.setItems(listOf(
             GlassNavigationView.Item(R.id.attributes_navigation, R.drawable.bar_chart_24px,
                 R.string.navigation_attributes, page = 0),
@@ -269,17 +273,14 @@ class PlayerDetailsFragment : Fragment() {
 
     private fun updateHeaderAppearance() {
         val total = binding.appBarLayout.totalScrollRange
-        val percentage = if (total == 0) 0f else abs(headerOffset).toFloat() / total
+        val percentage = if (total == 0) 0f else (abs(headerOffset).toFloat() / total).coerceIn(0f, 1f)
         val expandedAlpha = (1f - percentage * 1.5f).coerceIn(0f, 1f)
         val editingFraction = nicknameKeyboardController?.editingFraction ?: 0f
-        binding.expandedHeader.alpha = expandedAlpha + (1f - expandedAlpha) * editingFraction
-        binding.collapsedHeader.alpha = percentage
-        binding.collapsedBackground.alpha = percentage
-        val backdropVisible = percentage > 0f
-        if (binding.collapsedHeaderBlur.isVisible != backdropVisible) {
-            binding.collapsedHeaderBlur.isVisible = backdropVisible
-            binding.collapsedHeaderBlur.setBlurSource(if (backdropVisible) binding.viewPager else null)
-        }
+        val expandedContentAlpha = expandedAlpha + (1f - expandedAlpha) * editingFraction
+        binding.heroContent.alpha = expandedContentAlpha
+        binding.headerShade.alpha = expandedContentAlpha
+        binding.collapsedText.alpha = percentage
+        headerMorphController?.update(percentage, editingFraction)
     }
 
     internal fun onPageReady(page: Fragment) {
@@ -377,6 +378,8 @@ class PlayerDetailsFragment : Fragment() {
         if (isRemoving || activity?.isFinishing == true) saveNickname()
         nicknameKeyboardController?.close()
         nicknameKeyboardController = null
+        headerMorphController?.close()
+        headerMorphController = null
         headerOffset = 0
         binding.collapsedHeaderBlur.setBlurSource(null)
         binding.detailsNavigation.detachFromViewPager()

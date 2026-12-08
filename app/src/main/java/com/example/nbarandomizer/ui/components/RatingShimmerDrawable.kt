@@ -17,7 +17,7 @@ import android.view.animation.LinearInterpolator
 
 class RatingShimmerDrawable(
     private val highlightColor: Int,
-    private val cornerRadius: Float
+    private var cornerRadius: Float
 ) : Drawable(), Animatable {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val cardBounds = RectF()
@@ -47,6 +47,12 @@ class RatingShimmerDrawable(
         )
         paint.shader?.setLocalMatrix(gradientMatrix)
         canvas.drawRoundRect(cardBounds, cornerRadius, cornerRadius, paint)
+    }
+
+    fun setCornerRadius(radius: Float) {
+        if (cornerRadius == radius) return
+        cornerRadius = radius
+        invalidateSelf()
     }
 
     override fun start() {

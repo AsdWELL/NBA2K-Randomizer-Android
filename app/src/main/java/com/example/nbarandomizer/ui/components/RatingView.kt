@@ -23,6 +23,8 @@ class RatingView @JvmOverloads constructor(
     private var shimmer: RatingShimmerDrawable? = null
     private var aggregatedVisible = false
 
+    val valueTextSize: Float get() = binding.ratingValue.textSize
+
     init {
         context.withStyledAttributes(attrs, R.styleable.RatingView, defStyleAttr, 0) {
             setValueTextSize(getDimension(R.styleable.RatingView_ratingValueTextSize, binding.ratingValue.textSize))
@@ -35,6 +37,16 @@ class RatingView @JvmOverloads constructor(
 
     fun setValueTextSize(sizePx: Float) {
         binding.ratingValue.setTextSize(TypedValue.COMPLEX_UNIT_PX, sizePx)
+    }
+
+    fun setValueTextScale(scale: Float) {
+        binding.ratingValue.scaleX = scale
+        binding.ratingValue.scaleY = scale
+    }
+
+    override fun setRadius(radius: Float) {
+        super.setRadius(radius)
+        shimmer?.setCornerRadius(radius)
     }
 
     fun bind(rating: Rating, name: TextView? = null) {

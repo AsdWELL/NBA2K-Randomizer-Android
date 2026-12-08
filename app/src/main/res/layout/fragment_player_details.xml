@@ -19,6 +19,8 @@
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:elevation="0dp"
         android:stateListAnimator="@null"
         android:background="@android:color/transparent">
@@ -27,9 +29,44 @@
             android:id="@+id/collapsingToolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             app:layout_scrollFlags="scroll|snap|exitUntilCollapsed"
             app:scrimAnimationDuration="300"
             app:contentScrim="@android:color/transparent">
+
+            <FrameLayout
+                android:id="@+id/collapsed_background"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:alpha="0"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:importantForAccessibility="noHideDescendants"
+                app:layout_collapseMode="pin">
+
+                <com.example.nbarandomizer.ui.components.FadingBackdropView
+                    android:id="@+id/collapsed_header_blur"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:visibility="invisible" />
+
+                <View
+                    android:id="@+id/collapsed_team_background"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/collapsed_team_logo"
+                    android:layout_width="140dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:alpha="0.14"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+            </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/expanded_header"
@@ -53,7 +90,15 @@
                     android:scaleType="fitCenter"
                     android:visibility="gone" />
 
+                <com.example.nbarandomizer.ui.components.HeaderImageMorphView
+                    android:id="@+id/logo_morph"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:visibility="invisible" />
+
                 <View
+                    android:id="@+id/header_shade"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/player_details_header_shade"
@@ -146,6 +191,13 @@
                         tools:text="San Antonio Spurs · C, PF · 224cm" />
                 </LinearLayout>
 
+                <com.example.nbarandomizer.ui.components.HeaderImageMorphView
+                    android:id="@+id/photo_morph"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:visibility="invisible" />
+
                 <LinearLayout
                     android:id="@+id/overallLayout"
                     android:layout_width="wrap_content"
@@ -159,45 +211,12 @@
                     android:clipChildren="false"
                     android:clipToPadding="false">
 
-                    <com.example.nbarandomizer.ui.components.RatingView
-                        android:id="@+id/overallCardView"
-                        style="@style/ratingCard"
+                    <Space
+                        android:id="@+id/expanded_overall_anchor"
                         android:layout_width="@dimen/player_details_overall_size"
                         android:layout_height="@dimen/player_details_overall_size"
-                        app:cardCornerRadius="18dp"
-                        app:ratingValueTextSize="30sp" />
+                        android:importantForAccessibility="no" />
                 </LinearLayout>
-            </FrameLayout>
-
-            <FrameLayout
-                android:id="@+id/collapsed_background"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:alpha="0"
-                android:importantForAccessibility="noHideDescendants"
-                app:layout_collapseMode="pin">
-
-                <com.example.nbarandomizer.ui.components.FadingBackdropView
-                    android:id="@+id/collapsed_header_blur"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:visibility="invisible" />
-
-                <View
-                    android:id="@+id/collapsed_team_background"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:alpha="0.35" />
-
-                <ImageView
-                    android:id="@+id/collapsed_team_logo"
-                    android:layout_width="140dp"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="end"
-                    android:alpha="0.14"
-                    android:scaleType="centerCrop"
-                    android:visibility="gone" />
             </FrameLayout>
 
             <androidx.appcompat.widget.Toolbar
@@ -224,8 +243,7 @@
                     android:paddingVertical="8dp"
                     android:paddingEnd="@dimen/player_details_toolbar_end_inset"
                     android:clipChildren="false"
-                    android:clipToPadding="false"
-                    android:alpha="0">
+                    android:clipToPadding="false">
 
                     <FrameLayout
                         android:id="@+id/small_photo_container"
@@ -242,12 +260,14 @@
                     </FrameLayout>
 
                     <LinearLayout
+                        android:id="@+id/collapsed_text"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="8dp"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:alpha="0">
 
                         <TextView
                             android:id="@+id/small_name"
@@ -280,6 +300,22 @@
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:id="@+id/overall_motion_layer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <com.example.nbarandomizer.ui.components.RatingView
+            android:id="@+id/overallCardView"
+            style="@style/ratingCard"
+            android:layout_width="@dimen/player_details_overall_size"
+            android:layout_height="@dimen/player_details_overall_size"
+            app:cardCornerRadius="18dp"
+            app:ratingValueTextSize="30sp" />
+    </FrameLayout>
 
     <com.example.nbarandomizer.ui.components.GlassNavigationView
         android:id="@+id/details_navigation"
