@@ -25,13 +25,16 @@ class RatingView @JvmOverloads constructor(
 
     init {
         context.withStyledAttributes(attrs, R.styleable.RatingView, defStyleAttr, 0) {
-            binding.ratingValue.setTextSize(TypedValue.COMPLEX_UNIT_PX,
-                getDimension(R.styleable.RatingView_ratingValueTextSize, binding.ratingValue.textSize))
+            setValueTextSize(getDimension(R.styleable.RatingView_ratingValueTextSize, binding.ratingValue.textSize))
         }
         cardElevation = 5f
         preventCornerOverlap = false
         clipToOutline = false
         outlineProvider = CardOutlineProvider(this)
+    }
+
+    fun setValueTextSize(sizePx: Float) {
+        binding.ratingValue.setTextSize(TypedValue.COMPLEX_UNIT_PX, sizePx)
     }
 
     fun bind(rating: Rating, name: TextView? = null) {

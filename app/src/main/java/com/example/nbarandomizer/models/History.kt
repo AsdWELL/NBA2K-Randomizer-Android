@@ -1,6 +1,7 @@
 package com.example.nbarandomizer.models
 
 data class PlayerReplacement(
+    val slotIndex: Int,
     val oldPlayer: Player,
     val newPlayer: Player
 )
@@ -9,7 +10,14 @@ data class Game(
     var usedPlayers: MutableList<Player>,
     val teamsCount: Int,
     val replacements: MutableList<PlayerReplacement> = mutableListOf()
-)
+) {
+    fun playerChains(): List<List<Player>> {
+        val replacementsBySlot = replacements.groupBy(PlayerReplacement::slotIndex)
+        return usedPlayers.mapIndexed { index, player ->
+            replacementsBySlot[index].orEmpty().map(PlayerReplacement::oldPlayer) + player
+        }
+    }
+}
 
 class History {
     private companion object {
@@ -26,17 +34,15 @@ class History {
 
     val gamesCount get() = _games.size
 
-    fun addPlayerReplacementToLastGame(oldPlayerIndex: Int, newPlayer: Player) {
+    fun addPlayerReplacementToLastGame(slotIndex: Int, newPlayer: Player) {
         if (_games.isEmpty())
             return
 
-        _usedPlayersCount++
-
         with(_games.last()) {
-            replacements.add(PlayerReplacement(usedPlayers[oldPlayerIndex], newPlayer))
-
-            usedPlayers[oldPlayerIndex] = newPlayer
+            replacements.add(PlayerReplacement(slotIndex, usedPlayers[slotIndex], newPlayer))
+            usedPlayers[slotIndex] = newPlayer
         }
+        _usedPlayersCount++
     }
 
     fun addPlayers(players: MutableList<Player>, teamsCount: Int) {
@@ -48,6 +54,12 @@ class History {
     fun updatePlayers(newPlayers: List<Player>) {
         _games.forEach { game ->
             game.usedPlayers = game.usedPlayers.map { newPlayers[it.id] }.toMutableList()
+            game.replacements.replaceAll { replacement ->
+                replacement.copy(
+                    oldPlayer = newPlayers[replacement.oldPlayer.id],
+                    newPlayer = newPlayers[replacement.newPlayer.id]
+                )
+            }
         }
     }
 
