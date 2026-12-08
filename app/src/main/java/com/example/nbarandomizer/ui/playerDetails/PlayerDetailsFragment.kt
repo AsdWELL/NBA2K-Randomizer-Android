@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
 import android.transition.TransitionSet
+import android.transition.TransitionValues
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +12,9 @@ import android.view.inputmethod.EditorInfo
 import androidx.core.os.bundleOf
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.transition.doOnCancel
+import androidx.core.transition.doOnEnd
+import androidx.core.transition.doOnStart
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -348,19 +352,38 @@ class PlayerDetailsFragment : Fragment() {
                 })
             }
         }
-        returnTransition = TransitionSet().apply {
+        val header = binding
+        val headerMorph = headerMorphController
+        val photoReturn = sourcePhoto?.let {
+            createReturnTransformation(header.photoContainer, it).apply {
+                endShapeAppearanceModel = sourcePhotoShape
+                isElevationShadowEnabled = false
+                fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
+            }
+        }
+        returnTransition = object : TransitionSet() {
+            override fun captureStartValues(transitionValues: TransitionValues) {
+                // Fragment transitions clone their children. Configure the running copy.
+                if (photoReturn != null) {
+                    val currentPhotoReturn = getTransitionAt(1) as MaterialContainerTransform
+                    val compact = header.smallPhotoContainer.alpha > 0f
+                    currentPhotoReturn.startView = if (compact) {
+                        header.smallPhotoContainer
+                    } else header.photoContainer
+                    currentPhotoReturn.startShapeAppearanceModel = if (compact) sourcePhotoShape else null
+                }
+                super.captureStartValues(transitionValues)
+            }
+        }.apply {
             ordering = TransitionSet.ORDERING_TOGETHER
-            addTransition(createReturnTransformation(binding.root, source).apply {
+            doOnStart { headerMorph?.setTransitionRunning(true) }
+            doOnEnd { headerMorph?.setTransitionRunning(false) }
+            doOnCancel { headerMorph?.setTransitionRunning(false) }
+            addTransition(createReturnTransformation(header.root, source).apply {
                 isElevationShadowEnabled = false
                 fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
             })
-            if (sourcePhoto != null) {
-                addTransition(createReturnTransformation(binding.photoContainer, sourcePhoto).apply {
-                    endShapeAppearanceModel = sourcePhotoShape
-                    isElevationShadowEnabled = false
-                    fadeMode = MaterialContainerTransform.FADE_MODE_CROSS
-                })
-            }
+            photoReturn?.let(::addTransition)
         }
     }
 

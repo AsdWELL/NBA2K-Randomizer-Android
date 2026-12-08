@@ -21,6 +21,7 @@ internal class PlayerHeaderMorphController(
     private val targetLogoAlpha = binding.collapsedTeamLogo.alpha
     private var progress = 0f
     private var scrollingFraction = 1f
+    private var transitionRunning = false
 
     init {
         binding.overallCardView.pivotX = 0f
@@ -34,8 +35,13 @@ internal class PlayerHeaderMorphController(
         progress = (collapseFraction * scrollingFraction).coerceIn(0f, 1f)
     }
 
+    fun setTransitionRunning(running: Boolean) {
+        transitionRunning = running
+        if (!running && binding.root.isAttachedToWindow) binding.root.invalidate()
+    }
+
     override fun onPreDraw(): Boolean {
-        if (!binding.root.isAttachedToWindow) return true
+        if (transitionRunning || !binding.root.isAttachedToWindow) return true
         with(binding) {
             // Cancel the expanded header's scrolling/parallax displacement so each element
             // follows one path to its pinned slot, rather than passing it and moving back.
