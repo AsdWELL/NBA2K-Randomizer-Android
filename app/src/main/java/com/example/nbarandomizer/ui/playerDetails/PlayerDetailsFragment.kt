@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
+import androidx.core.widget.NestedScrollView
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -225,7 +226,7 @@ class PlayerDetailsFragment : Fragment() {
             if (binding.viewPager.adapter == null) {
                 binding.viewPager.offscreenPageLimit = 2
                 binding.viewPager.adapter = PlayerDetailsViewPagerAdapter(this)
-                binding.detailsNavigation.attachTo(binding.viewPager)
+                binding.detailsNavigation.attachTo(binding.viewPager, ::scrollToTop)
             }
             if (enterFinished) showContent()
         }
@@ -244,6 +245,18 @@ class PlayerDetailsFragment : Fragment() {
 
         configureTransitions()
         view.doOnPreDraw { startPostponedEnterTransition() }
+    }
+
+    private fun scrollToTop(page: Int) {
+        val pageFragment = childFragmentManager.fragments.firstOrNull {
+            when (page) {
+                0 -> it is AttributesFragment
+                1 -> it is BadgesFragment
+                else -> false
+            }
+        }
+        (pageFragment?.view as? NestedScrollView)?.smoothScrollTo(0, 0)
+        binding.appBarLayout.setExpanded(true, true)
     }
 
     private fun updateHeaderAppearance() {
